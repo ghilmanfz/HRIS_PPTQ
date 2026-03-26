@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nurul Iman Payroll - Slip Gaji</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #171a1f;
+      background-color: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700;
+      color: #171a1f;
+      letter-spacing: -0.02em;
+    }
+
+    .font-numeric {
+      font-family: "Roboto", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    * {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .soft-shadow {
+      box-shadow: 0px 1px 2.5px 0px rgba(23, 26, 31, 0.07), 0px 0px 2px 0px rgba(23, 26, 31, 0.08);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .nav-active-indicator {
+      position: relative;
+    }
+    .nav-active-indicator::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 3px;
+      background-color: #22C38E;
+      border-radius: 4px 0 0 4px;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="hidden lg:flex flex-col w-64 bg-[#fafafb] border-r border-[#dee1e6] sticky top-0 h-screen">
+    <div class="p-6 flex items-center gap-3">
+      <div class="w-8 h-8 bg-[#22C38E] rounded-md flex items-center justify-center">
+        <img src="./assets/IMG_1.svg" alt="Logo" class="w-5.5 h-5.5">
+      </div>
+      <span class="text-[#22C38E] font-bold text-xl leading-tight">Nurul Iman Payroll</span>
+    </div>
+
+    <nav class="flex-1 px-4 mt-4 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium text-sm rounded-md hover:bg-gray-100">
+        <img src="./assets/IMG_2.svg" alt="Dashboard" class="w-5 h-5">
+        <span>Beranda</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium text-sm rounded-md hover:bg-gray-100">
+        <img src="./assets/IMG_3.svg" alt="Schedule" class="w-5 h-5">
+        <span>Jadwal Saya</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium text-sm rounded-md hover:bg-gray-100">
+        <img src="./assets/IMG_4.svg" alt="Attendance" class="w-5 h-5">
+        <span>Presensi</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#22C38E] bg-[#22C38E]/10 font-medium text-sm rounded-md nav-active-indicator">
+        <img src="./assets/IMG_5.svg" alt="Payroll" class="w-5 h-5">
+        <span>Slip Gaji</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium text-sm rounded-md hover:bg-gray-100">
+        <img src="./assets/IMG_6.svg" alt="Help" class="w-5 h-5">
+        <span>Bantuan</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-[#dee1e6]">
+      <button class="flex items-center gap-3 px-4 py-2 w-full text-[#D92626] font-medium text-sm rounded-md hover:bg-red-50">
+        <img src="./assets/IMG_7.svg" alt="Logout" class="w-5 h-5">
+        <span>Keluar</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Header -->
+    <header class="h-16 bg-white/60 backdrop-blur-md border-b border-[#dee1e6] flex items-center justify-between px-6 lg:px-12 sticky top-0 z-10">
+      <h1 class="text-lg font-semibold text-[#171a1f]">Sistem Informasi SDM</h1>
+      
+      <div class="flex items-center gap-6">
+        <div class="relative">
+          <img src="./assets/IMG_9.svg" alt="Notifications" class="w-5 h-5 cursor-pointer">
+          <div class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#D92626] rounded-full border border-white"></div>
+        </div>
+        
+        <div class="flex items-center gap-3 border-l border-[#dee1e6] pl-6">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium text-[#171a1f]">Ustadz Lukman Hakim</p>
+            <p class="text-xs text-[#565d6d]">Pengajar Tahfidz</p>
+          </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-gray-200">
+            <img src="./assets/IMG_8.jpeg" alt="Avatar" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 p-6 lg:p-12 overflow-y-auto">
+      
+      <!-- Summary Card -->
+      <section class="bg-[#EEFCF7] rounded-xl p-8 mb-8 soft-shadow relative overflow-hidden">
+        <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+          <img src="./assets/IMG_5.svg" alt="bg-icon" class="w-48 h-48 -mr-12 -mt-12">
+        </div>
+        
+        <div class="flex flex-wrap gap-3 mb-6">
+          <span class="px-3 py-1 bg-white/50 border border-[#22C38E]/20 rounded-full text-xs font-semibold">Oktober 2023</span>
+          <span class="px-3 py-1 bg-[#3CDD71] text-white rounded-full text-xs font-semibold">Status: Berdasarkan Jam Ngajar</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <p class="text-[#19191F]/80 text-lg font-medium mb-1">Total Pendapatan Bersih (THP)</p>
+            <div class="flex items-center gap-4">
+              <h2 class="text-4xl font-bold text-[#19191F]">Rp 4.125.000</h2>
+              <span class="px-3 py-0.5 border border-[#dee1e6] rounded-full text-xs font-semibold bg-white/50">Sudah Dibayar</span>
+            </div>
+          </div>
+          
+          <div class="flex flex-wrap gap-3">
+            <button class="flex items-center gap-2 px-4 py-2.5 bg-[#22C38E] text-white rounded-md font-medium text-sm soft-shadow hover:bg-[#1da87a]">
+              <img src="./assets/IMG_10.svg" alt="Download" class="w-4 h-4">
+              Cetak Slip PDF
+            </button>
+            <button class="flex items-center gap-2 px-4 py-2.5 bg-white/80 border border-[#22C38E]/10 text-[#171a1f] rounded-md font-medium text-sm hover:bg-white">
+              <img src="./assets/IMG_11.svg" alt="Message" class="w-4 h-4">
+              Ajukan Pertanyaan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Salary Details -->
+        <div class="lg:col-span-8 space-y-8">
+          <section class="bg-white rounded-xl soft-shadow overflow-hidden">
+            <div class="bg-[#f3f4f6]/30 px-6 py-4 border-b border-[#dee1e6] flex items-center gap-3">
+              <img src="./assets/IMG_12.svg" alt="Details" class="w-5 h-5 text-[#22C38E]">
+              <h3 class="text-base font-semibold">Rincian Komponen Gaji</h3>
+            </div>
+            
+            <div class="p-6 space-y-8">
+              <!-- Pemasukan -->
+              <div>
+                <div class="flex items-center gap-2 mb-4">
+                  <img src="./assets/IMG_13.svg" alt="Income" class="w-4 h-4 text-[#22C38E]">
+                  <h4 class="text-sm font-bold text-[#22C38E] tracking-wider uppercase">Pemasukan</h4>
+                </div>
+                
+                <div class="space-y-4">
+                  <div class="flex justify-between items-start pb-4 border-b border-[#dee1e6]">
+                    <div>
+                      <p class="text-sm font-medium">Honor Mengajar (Variable)</p>
+                      <p class="text-xs text-[#565d6d]">Berdasarkan rekap jam kerja bulan ini</p>
+                    </div>
+                    <span class="text-sm font-semibold font-numeric">Rp 3.375.000</span>
+                  </div>
+                  
+                  <div class="flex justify-between items-start pb-4 border-b border-[#dee1e6]">
+                    <div>
+                      <p class="text-sm font-medium">Tunjangan Transport & Makan</p>
+                      <p class="text-xs text-[#565d6d]">20 Hari kerja x Rp 25.000</p>
+                    </div>
+                    <span class="text-sm font-semibold font-numeric">Rp 500.000</span>
+                  </div>
+
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <p class="text-sm font-medium">Bonus Tahfidz (Insentif)</p>
+                      <p class="text-xs text-[#565d6d]">Target setoran santri tercapai</p>
+                    </div>
+                    <span class="text-sm font-semibold font-numeric">Rp 500.000</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rekap Jam Mengajar -->
+              <div class="bg-[#EEFCF7] rounded-lg p-5 border border-[#22C38E]/10">
+                <div class="flex justify-between items-center mb-4">
+                  <div class="flex items-center gap-2">
+                    <img src="./assets/IMG_14.svg" alt="Clock" class="w-4 h-4">
+                    <h4 class="text-sm font-bold">Rekap Jam Mengajar</h4>
+                  </div>
+                  <span class="px-3 py-0.5 bg-[#22C38E]/20 text-[#22C38E] rounded-full text-[11px] font-bold">Rate: Rp 45.000 / Jam</span>
+                </div>
+                
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs">
+                    <thead>
+                      <tr class="text-[#565d6d] font-medium border-b border-transparent">
+                        <th class="text-left py-2 font-medium">Minggu</th>
+                        <th class="text-left py-2 font-medium">Materi / Kegiatan</th>
+                        <th class="text-right py-2 font-medium">Durasi</th>
+                      </tr>
+                    </thead>
+                    <tbody class="text-[#171a1f]">
+                      <tr>
+                        <td class="py-2.5">Minggu 1</td>
+                        <td class="py-2.5">Halaqah Tahfidz Pagi</td>
+                        <td class="py-2.5 text-right font-numeric">20 Jam</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5">Minggu 2</td>
+                        <td class="py-2.5">Halaqah Tahfidz Pagi</td>
+                        <td class="py-2.5 text-right font-numeric">18 Jam</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5">Minggu 3</td>
+                        <td class="py-2.5">Tahsin & Murajaah</td>
+                        <td class="py-2.5 text-right font-numeric">22 Jam</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5">Minggu 4</td>
+                        <td class="py-2.5">Ujian Bulanan Santri</td>
+                        <td class="py-2.5 text-right font-numeric">15 Jam</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Potongan -->
+              <div>
+                <div class="flex items-center gap-2 mb-4">
+                  <img src="./assets/IMG_15.svg" alt="Deduction" class="w-4 h-4 text-[#D92626]">
+                  <h4 class="text-sm font-bold text-[#D92626] tracking-wider uppercase">Potongan</h4>
+                </div>
+                
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center pb-4 border-b border-[#dee1e6]">
+                    <p class="text-sm font-medium">Infaq Pondok (Wajib)</p>
+                    <span class="text-sm font-semibold text-[#D92626] font-numeric">-Rp 150.000</span>
+                  </div>
+                  <div class="flex justify-between items-center pb-4 border-b border-[#dee1e6]">
+                    <p class="text-sm font-medium">BPJS Kesehatan</p>
+                    <span class="text-sm font-semibold text-[#D92626] font-numeric">-Rp 50.000</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <p class="text-sm font-medium">Iuran Koperasi</p>
+                    <span class="text-sm font-semibold text-[#D92626] font-numeric">-Rp 50.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Footer -->
+            <div class="bg-[#f3f4f6]/10 px-6 py-6 border-t border-[#dee1e6] flex justify-between items-center">
+              <p class="text-sm text-[#565d6d]">Total Keseluruhan</p>
+              <span class="text-xl font-bold font-numeric">Rp 4.125.000</span>
+            </div>
+          </section>
+
+          <!-- Preferences Section -->
+          <section class="bg-white rounded-xl p-6 soft-shadow flex flex-col sm:flex-row sm:items-start gap-4">
+            <div class="w-10 h-10 bg-[#22C38E]/10 rounded-full flex items-center justify-center shrink-0">
+              <img src="./assets/IMG_18.svg" alt="Mail" class="w-5 h-5 text-[#22C38E]">
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="text-base font-semibold">Preferensi Slip</h3>
+                <span class="px-3 py-0.5 border border-[#22C38E]/20 rounded-full text-[11px] font-bold text-[#22C38E]">Aktif</span>
+              </div>
+              <p class="text-sm text-[#565d6d] mb-4">Kirim salinan slip gaji otomatis ke email terdaftar setiap tanggal 25.</p>
+              <div class="flex items-center gap-4">
+                <span class="text-xs font-medium">lukman.hakim@nuruliman.sch.id</span>
+                <button class="text-xs font-semibold text-[#22C38E] hover:underline">Ubah Email</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Stats & History -->
+        <div class="lg:col-span-4 space-y-8">
+          
+          <!-- Income Trend Chart -->
+          <section class="bg-white rounded-xl p-6 soft-shadow">
+            <div class="flex items-center gap-2 mb-6">
+              <img src="./assets/IMG_13.svg" alt="Trend" class="w-4 h-4 text-[#22C38E]">
+              <h3 class="text-sm font-semibold">Tren Penghasilan 6 Bulan</h3>
+            </div>
+            
+            <div class="h-48 relative flex items-end justify-between gap-2 px-2">
+              <!-- Grid Lines -->
+              <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                <div class="w-full border-t border-dashed border-[#dee1e6]"></div>
+                <div class="w-full border-t border-dashed border-[#dee1e6]"></div>
+                <div class="w-full border-t border-dashed border-[#dee1e6]"></div>
+                <div class="w-full border-t border-dashed border-[#dee1e6]"></div>
+                <div class="w-full border-t border-dashed border-[#dee1e6]"></div>
+              </div>
+              
+              <!-- Bars (Represented by IMG_16.svg or CSS) -->
+              <div class="relative w-full h-full flex items-end justify-between pt-4">
+                <div class="flex flex-col items-center gap-2 w-full">
+                  <div class="w-full bg-[#22C38E] rounded-t-sm" style="height: 65%;"></div>
+                  <span class="text-[10px] text-[#171a1f]">Mei</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 w-full">
+                  <div class="w-full bg-[#22C38E] rounded-t-sm" style="height: 75%;"></div>
+                  <span class="text-[10px] text-[#171a1f]">Jun</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 w-full">
+                  <div class="w-full bg-[#22C38E] rounded-t-sm" style="height: 60%;"></div>
+                  <span class="text-[10px] text-[#171a1f]">Jul</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 w-full">
+                  <div class="w-full bg-[#22C38E] rounded-t-sm" style="height: 85%;"></div>
+                  <span class="text-[10px] text-[#171a1f]">Agu</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 w-full">
+                  <div class="w-full bg-[#22C38E] rounded-t-sm" style="height: 80%;"></div>
+                  <span class="text-[10px] text-[#171a1f]">Sep</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 w-full">
+                  <div class="w-full bg-[#22C38E] rounded-t-sm" style="height: 95%;"></div>
+                  <span class="text-[10px] text-[#171a1f]">Okt</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- History List -->
+          <section class="bg-white rounded-xl soft-shadow overflow-hidden">
+            <div class="p-6 pb-4 flex justify-between items-center">
+              <h3 class="text-sm font-semibold">Riwayat Slip Gaji</h3>
+              <button class="text-xs font-medium text-[#22C38E] hover:underline">Lihat Semua</button>
+            </div>
+            
+            <div class="divide-y divide-[#dee1e6]">
+              <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-[#22C38E]/10 rounded flex items-center justify-center">
+                    <img src="./assets/IMG_12.svg" alt="File" class="w-4 h-4 text-[#22C38E]">
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold">September 2023</p>
+                    <p class="text-[10px] text-[#565d6d] font-numeric">Rp 3.600.000</p>
+                  </div>
+                </div>
+                <img src="./assets/IMG_10.svg" alt="Download" class="w-4 h-4 text-[#565d6d]">
+              </div>
+
+              <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-[#22C38E]/10 rounded flex items-center justify-center">
+                    <img src="./assets/IMG_12.svg" alt="File" class="w-4 h-4 text-[#22C38E]">
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold">Agustus 2023</p>
+                    <p class="text-[10px] text-[#565d6d] font-numeric">Rp 3.800.000</p>
+                  </div>
+                </div>
+                <img src="./assets/IMG_10.svg" alt="Download" class="w-4 h-4 text-[#565d6d]">
+              </div>
+
+              <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 bg-[#22C38E]/10 rounded flex items-center justify-center">
+                    <img src="./assets/IMG_12.svg" alt="File" class="w-4 h-4 text-[#22C38E]">
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold">Juli 2023</p>
+                    <p class="text-[10px] text-[#565d6d] font-numeric">Rp 3.100.000</p>
+                  </div>
+                </div>
+                <img src="./assets/IMG_10.svg" alt="Download" class="w-4 h-4 text-[#565d6d]">
+              </div>
+            </div>
+          </section>
+
+          <!-- Help Box -->
+          <section class="bg-[#F2FDF5] rounded-xl p-5 soft-shadow border border-[#22C38E]/10">
+            <div class="flex gap-3">
+              <div class="w-10 h-10 bg-[#3CDD71]/20 rounded-full flex items-center justify-center shrink-0">
+                <img src="./assets/IMG_17.svg" alt="Info" class="w-5 h-5 text-[#3CDD71]">
+              </div>
+              <div>
+                <h4 class="text-xs font-bold mb-1">Butuh Bantuan?</h4>
+                <p class="text-[11px] leading-relaxed text-[#19191F]/80 mb-3">Jika ada ketidaksesuaian data kehadiran atau perhitungan jam, silakan hubungi Admin HR melalui fitur Klaim.</p>
+                <button class="text-[11px] font-bold text-[#3CDD71] hover:underline">Hubungi Admin Sekarang</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="h-12 border-t border-[#dee1e6] flex items-center justify-center px-6">
+      <p class="text-[11px] text-[#565d6d]">© 2026 PPTQ Nurul Iman - SIM SDM & Payroll. All rights reserved.</p>
+    </footer>
+  </div>
+
+</body>
+</html>

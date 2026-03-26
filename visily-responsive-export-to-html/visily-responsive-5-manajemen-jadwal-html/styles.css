@@ -1,0 +1,91 @@
+/* Custom styles - extend as needed */
+* {
+  transition: all 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #334155;
+  background-color: #f8fafc;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Utilities */
+
+.sidebar-item-active {
+  background-color: #ecfdf5;
+  color: #059669;
+  border-radius: 0.5rem;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+}
+
+.schedule-border {
+  border-color: #f1f5f9;
+}
+
+.conflict-card {
+  border-left: 4px solid #ef4444;
+}
+
+.workload-progress-red {
+  background-color: #ef4444;
+}
+
+.workload-progress-green {
+  background-color: #10b981;
+}
+
+.text-xxs {
+  font-size: 0.65rem;
+  line-height: 1rem;
+}
+
+.shadow-soft {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+}
+
+/* Smooth transitions for interactive elements */
+button, a, .card {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* Hide scrollbar for clean UI components if needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

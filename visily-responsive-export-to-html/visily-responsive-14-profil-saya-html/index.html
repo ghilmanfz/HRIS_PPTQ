@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - Profil Saya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: #1D1A16;
+      background-color: #FBFAF9;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+      color: #1D1A16;
+      font-weight: 600;
+    }
+
+    .text-roboto {
+      font-family: "Roboto", sans-serif;
+    }
+
+    .profile-header-gradient {
+      background: radial-gradient(ellipse 141% 141% at 100% 0%, rgba(24, 165, 118, 0.1) 0%, rgba(24, 165, 118, 0) 100%);
+    }
+
+    .timeline-line::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      bottom: -40px;
+      width: 1px;
+      background-color: #E4E0DD;
+    }
+
+    .timeline-item:last-child .timeline-line::before {
+      display: none;
+    }
+
+    .card-shadow {
+      box-shadow: 0px 2px 4px 0px rgba(138, 128, 117, 0.06);
+    }
+
+    .input-focus-ring:focus {
+      outline: none;
+      ring: 2px;
+      ring-color: #18A576;
+      border-color: #18A576;
+    }
+
+    button, a, input, select {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    input[type="checkbox"] {
+      accent-color: #18A576;
+      width: 1.1rem;
+      height: 1.1rem;
+      cursor: pointer;
+    }
+
+    .chart-bar {
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .chart-bar:hover {
+      transform: scaleY(1.05);
+      opacity: 0.9;
+    }
+
+    /* Custom scrollbar for main content */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E4E0DD;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="hidden lg:flex flex-col w-64 bg-white border-r border-[#E4E0DD] shrink-0">
+    <div class="p-4 flex items-center gap-3">
+      <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+        <img src="./assets/IMG_1.svg" alt="Logo" class="w-5.5 h-5.5">
+      </div>
+      <h1 class="text-[#17823B] text-lg font-bold leading-tight">HRIS PPTQ Nurul Iman</h1>
+    </div>
+
+    <nav class="flex-1 px-4 mt-6 space-y-1">
+      <button class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] hover:bg-gray-50 font-medium text-sm text-roboto">
+        <img src="./assets/IMG_2.svg" alt="Dashboard" class="w-5 h-5">
+        Dashboard
+      </button>
+      <button class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] hover:bg-gray-50 font-medium text-sm text-roboto">
+        <img src="./assets/IMG_3.svg" alt="Jadwal Saya" class="w-5 h-5">
+        Jadwal Saya
+      </button>
+      <button class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] hover:bg-gray-50 font-medium text-sm text-roboto">
+        <img src="./assets/IMG_4.svg" alt="Kehadiran" class="w-5 h-5">
+        Kehadiran & Cuti
+      </button>
+      <button class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#F2FDF9] text-[#18A576] font-medium text-sm text-roboto">
+        <img src="./assets/IMG_5.svg" alt="Profil" class="w-5 h-5">
+        Profil Saya
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-[#E4E0DD]">
+      <button class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] hover:bg-gray-50 font-medium text-sm text-roboto">
+        <img src="./assets/IMG_6.svg" alt="Settings" class="w-5 h-5">
+        Pengaturan
+      </button>
+      <button class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#DD3C3C] hover:bg-red-50 font-medium text-sm text-roboto mt-1">
+        <img src="./assets/IMG_7.svg" alt="Logout" class="w-5 h-5">
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+    
+    <!-- Header -->
+    <header class="h-16 bg-[#FBFAF9] border-b border-[#E4E0DD] flex items-center justify-between px-6 shrink-0">
+      <div class="flex-1 max-w-md">
+        <div class="relative flex items-center bg-white border border-[#E4E0DD] rounded-xl px-3 py-1.5 gap-2">
+          <img src="./assets/IMG_9.svg" alt="Search" class="w-4 h-4">
+          <input type="text" placeholder="Cari data..." class="bg-transparent border-none outline-none text-sm w-full text-roboto placeholder:text-[#9CA3AF]">
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-6">
+        <div class="relative">
+          <img src="./assets/IMG_10.svg" alt="Notifications" class="w-5 h-5 cursor-pointer">
+          <div class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#DD3C3C] border-2 border-[#FBFAF9] rounded-full"></div>
+        </div>
+        <div class="h-8 w-px bg-[#E4E0DD]"></div>
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium text-roboto leading-none">Ust. Ahmad Fauzi</p>
+            <p class="text-[12px] text-[#685E55] text-roboto mt-1">Pengajar Tahfidz</p>
+          </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-[#E4E0DD]">
+            <img src="./assets/IMG_8.webp" alt="User Avatar" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <main class="flex-1 overflow-y-auto custom-scrollbar">
+      
+      <!-- Hero Profile Section -->
+      <section class="relative bg-[#F2FDF9] border-b border-[#E4E0DD] px-6 lg:px-16 py-10 profile-header-gradient">
+        <div class="flex flex-col md:flex-row items-center md:items-end gap-6">
+          <div class="relative">
+            <div class="w-36 h-36 lg:w-40 lg:h-40 rounded-full border-4 border-white shadow-lg overflow-hidden bg-[#e5f9e6]">
+              <img src="./assets/IMG_11.webp" alt="Profile Picture" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="flex-1 text-center md:text-left pb-2">
+            <h2 class="text-2xl lg:text-3xl font-bold text-[#1D1A16] mb-2">Ust. Ahmad Fauzi, S.Pd.I</h2>
+            <div class="flex flex-wrap justify-center md:justify-start gap-3">
+              <span class="bg-[#18A576]/10 text-[#18A576] text-[12px] font-semibold px-3 py-1 rounded-full text-roboto">
+                NIP: 198504122010121001
+              </span>
+              <span class="border border-[#E4E0DD] text-[#1D1A16] text-[12px] font-semibold px-3 py-1 rounded-full text-roboto">
+                Status: Aktif
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Grid -->
+      <div class="p-6 lg:px-16 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column -->
+        <div class="lg:col-span-8 space-y-12">
+          
+          <!-- Personal Info -->
+          <section>
+            <div class="flex items-center gap-3 mb-6 border-b border-[#E4E0DD] pb-2">
+              <img src="./assets/IMG_5.svg" alt="Icon" class="w-5 h-5 text-[#18A576]">
+              <h3 class="text-xl font-semibold">Informasi Personal & Kontak</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white p-5 rounded-xl border border-[#E4E0DD] card-shadow space-y-4">
+                <div class="flex gap-3">
+                  <img src="./assets/IMG_14.svg" alt="Email" class="w-4 h-4 mt-1 shrink-0">
+                  <div>
+                    <p class="text-[12px] font-semibold text-[#685E55] uppercase tracking-wider text-roboto">Email Institusi</p>
+                    <p class="text-sm font-medium text-roboto">ahmad.fauzi@nuruliman.sch.id</p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <img src="./assets/IMG_15.svg" alt="Phone" class="w-4 h-4 mt-1 shrink-0">
+                  <div>
+                    <p class="text-[12px] font-semibold text-[#685E55] uppercase tracking-wider text-roboto">Telepon / WA</p>
+                    <p class="text-sm font-medium text-roboto">+62 812-3456-7890</p>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white p-5 rounded-xl border border-[#E4E0DD] card-shadow space-y-4">
+                <div class="flex gap-3">
+                  <img src="./assets/IMG_16.svg" alt="Address" class="w-4 h-4 mt-1 shrink-0">
+                  <div>
+                    <p class="text-[12px] font-semibold text-[#685E55] uppercase tracking-wider text-roboto">Alamat Domisili</p>
+                    <p class="text-sm font-medium text-roboto leading-relaxed">Jl. Pesantren No. 12, Kel. Sukamaju, Bogor</p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <img src="./assets/IMG_17.svg" alt="Calendar" class="w-4 h-4 mt-1 shrink-0">
+                  <div>
+                    <p class="text-[12px] font-semibold text-[#685E55] uppercase tracking-wider text-roboto">Tanggal Bergabung</p>
+                    <p class="text-sm font-medium text-roboto">1 Juli 2010 (14 Tahun)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Career History -->
+          <section>
+            <div class="flex items-center gap-3 mb-6 border-b border-[#E4E0DD] pb-2">
+              <img src="./assets/IMG_18.svg" alt="Icon" class="w-5 h-5 text-[#18A576]">
+              <h3 class="text-xl font-semibold">Riwayat Karir & Tugas</h3>
+            </div>
+            <div class="space-y-6 ml-2">
+              <!-- Item 1 -->
+              <div class="relative pl-8 timeline-item">
+                <div class="absolute left-0 top-1.5 w-3 h-3 bg-[#18A576] rounded-full border-4 border-[#FBFAF9] z-10 timeline-line"></div>
+                <div class="bg-white p-5 rounded-xl border border-[#E4E0DD] card-shadow">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold text-lg">Kepala Unit Tahfidz</h4>
+                    <span class="bg-[#18A576]/10 text-[#18A576] text-[12px] font-medium px-2 py-1 rounded text-roboto">2021 - Sekarang</span>
+                  </div>
+                  <p class="text-sm text-[#685E55] text-roboto">Bertanggung jawab atas kurikulum dan evaluasi hafalan santri tingkat menengah.</p>
+                </div>
+              </div>
+              <!-- Item 2 -->
+              <div class="relative pl-8 timeline-item">
+                <div class="absolute left-0 top-1.5 w-3 h-3 bg-[#685E55]/30 rounded-full border-4 border-[#FBFAF9] z-10 timeline-line"></div>
+                <div class="bg-[#F6F5F4]/30 p-5 rounded-xl border border-[#E4E0DD]">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold text-lg">Sekretaris Kesantrian</h4>
+                    <span class="text-[#685E55] text-[12px] font-medium text-roboto">2015 - 2021</span>
+                  </div>
+                  <p class="text-sm text-[#685E55] text-roboto">Manajemen administrasi dan kedisiplinan santri berasrama.</p>
+                </div>
+              </div>
+              <!-- Item 3 -->
+              <div class="relative pl-8 timeline-item">
+                <div class="absolute left-0 top-1.5 w-3 h-3 bg-[#685E55]/30 rounded-full border-4 border-[#FBFAF9] z-10 timeline-line"></div>
+                <div class="bg-[#F6F5F4]/30 p-5 rounded-xl border border-[#E4E0DD]">
+                  <div class="flex justify-between items-start mb-2">
+                    <h4 class="font-semibold text-lg">Pengajar Bahasa Arab</h4>
+                    <span class="text-[#685E55] text-[12px] font-medium text-roboto">2010 - 2015</span>
+                  </div>
+                  <p class="text-sm text-[#685E55] text-roboto">Staff pengajar mapel Bahasa Arab dan Nahwu Sorof.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Documents -->
+          <section>
+            <div class="flex items-center gap-3 mb-6 border-b border-[#E4E0DD] pb-2">
+              <img src="./assets/IMG_23.svg" alt="Icon" class="w-5 h-5 text-[#18A576]">
+              <h3 class="text-xl font-semibold">Dokumen Kepegawaian</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Doc 1 -->
+              <div class="flex items-center justify-between p-4 border border-[#E4E0DD] rounded-xl hover:bg-gray-50 group">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#18A576]/10 rounded-xl flex items-center justify-center">
+                    <img src="./assets/IMG_23.svg" alt="Doc" class="w-6 h-6 text-[#18A576]">
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-roboto">SK Pengangkatan Tetap</p>
+                    <p class="text-[12px] text-[#685E55] text-roboto">12 Jan 2015 • 2.4 MB</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-lg hover:bg-gray-200">
+                  <img src="./assets/IMG_24.svg" alt="Download" class="w-4 h-4">
+                </button>
+              </div>
+              <!-- Doc 2 -->
+              <div class="flex items-center justify-between p-4 border border-[#E4E0DD] rounded-xl hover:bg-gray-50 group">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#18A576]/10 rounded-xl flex items-center justify-center">
+                    <img src="./assets/IMG_23.svg" alt="Doc" class="w-6 h-6 text-[#18A576]">
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-roboto">Ijazah S1 Pendidikan Agama</p>
+                    <p class="text-[12px] text-[#685E55] text-roboto">05 Okt 2009 • 4.1 MB</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-lg hover:bg-gray-200">
+                  <img src="./assets/IMG_24.svg" alt="Download" class="w-4 h-4">
+                </button>
+              </div>
+              <!-- Doc 3 -->
+              <div class="flex items-center justify-between p-4 border border-[#E4E0DD] rounded-xl hover:bg-gray-50 group">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#18A576]/10 rounded-xl flex items-center justify-center">
+                    <img src="./assets/IMG_23.svg" alt="Doc" class="w-6 h-6 text-[#18A576]">
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-roboto">Sertifikat Pendidik (Serdik)</p>
+                    <p class="text-[12px] text-[#685E55] text-roboto">20 Feb 2018 • 1.8 MB</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-lg hover:bg-gray-200">
+                  <img src="./assets/IMG_24.svg" alt="Download" class="w-4 h-4">
+                </button>
+              </div>
+              <!-- Doc 4 -->
+              <div class="flex items-center justify-between p-4 border border-[#E4E0DD] rounded-xl hover:bg-gray-50 group">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#18A576]/10 rounded-xl flex items-center justify-center">
+                    <img src="./assets/IMG_23.svg" alt="Doc" class="w-6 h-6 text-[#18A576]">
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-roboto">KTP & Kartu Keluarga</p>
+                    <p class="text-[12px] text-[#685E55] text-roboto">Updater 2023 • 0.9 MB</p>
+                  </div>
+                </div>
+                <button class="p-2 rounded-lg hover:bg-gray-200">
+                  <img src="./assets/IMG_24.svg" alt="Download" class="w-4 h-4">
+                </button>
+              </div>
+            </div>
+            <div class="mt-8 flex justify-center">
+              <button class="flex items-center gap-2 px-6 py-2 border border-[#E4E0DD] rounded-xl text-sm font-medium hover:bg-gray-50 text-roboto">
+                Lihat Semua Dokumen
+                <img src="./assets/IMG_25.svg" alt="Arrow" class="w-4 h-4">
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="lg:col-span-4 space-y-8">
+          
+          <!-- Statistics Card -->
+          <div class="bg-white rounded-xl border border-[#E4E0DD] card-shadow p-6">
+            <div class="flex items-center gap-2 mb-1">
+              <img src="./assets/IMG_1.svg" alt="Icon" class="w-4 h-4 text-[#18A576]">
+              <h4 class="text-sm font-bold tracking-tight text-roboto">Statistik Beban Kerja</h4>
+            </div>
+            <p class="text-[14px] text-[#685E55] text-roboto mb-8">Kumulatif jam mengajar per semester</p>
+            
+            <!-- Simple Bar Chart -->
+            <div class="relative h-48 flex items-end justify-between px-2 mb-10">
+              <!-- Grid Lines -->
+              <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                <div class="w-full border-t border-dashed border-[#E4E0DD]"></div>
+                <div class="w-full border-t border-dashed border-[#E4E0DD]"></div>
+                <div class="w-full border-t border-dashed border-[#E4E0DD]"></div>
+                <div class="w-full border-t border-dashed border-[#E4E0DD]"></div>
+                <div class="w-full border-t border-dashed border-[#E4E0DD]"></div>
+              </div>
+              
+              <!-- Y-Axis Labels -->
+              <div class="absolute -left-6 inset-y-0 flex flex-col justify-between text-[10px] text-[#685E55] text-roboto py-0">
+                <span>32</span><span>24</span><span>16</span><span>8</span><span>0</span>
+              </div>
+
+              <!-- Bars -->
+              <div class="flex flex-col items-center gap-2 z-10">
+                <div class="w-6 bg-[#18A576] rounded-t-sm chart-bar" style="height: 75%;"></div>
+                <span class="text-[9px] text-center leading-tight text-roboto">Ganjil<br>22/23</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 z-10">
+                <div class="w-6 bg-[#18A576] rounded-t-sm chart-bar" style="height: 65%;"></div>
+                <span class="text-[9px] text-center leading-tight text-roboto">Genap<br>22/23</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 z-10">
+                <div class="w-6 bg-[#18A576] rounded-t-sm chart-bar" style="height: 85%;"></div>
+                <span class="text-[9px] text-center leading-tight text-roboto">Ganjil<br>23/24</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 z-10">
+                <div class="w-6 bg-[#18A576] rounded-t-sm chart-bar" style="height: 60%;"></div>
+                <span class="text-[9px] text-center leading-tight text-roboto">Genap<br>23/24</span>
+              </div>
+            </div>
+
+            <div class="bg-[#F2FDF9] border border-[#18A576]/10 rounded-xl p-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img src="./assets/IMG_13.svg" alt="Clock" class="w-4 h-4 text-[#18A576]">
+                <span class="text-sm text-[#685E55] text-roboto">Total Jam Akt</span>
+              </div>
+              <span class="text-sm font-bold text-[#18A576] text-roboto">26 Jam / Minggu</span>
+            </div>
+          </div>
+
+          <!-- Account Settings Card -->
+          <div class="bg-white rounded-xl border border-[#E4E0DD] card-shadow overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-1">
+                <img src="./assets/IMG_19.svg" alt="Icon" class="w-4 h-4 text-[#18A576]">
+                <h4 class="text-sm font-bold tracking-tight text-roboto">Pengaturan Akun</h4>
+              </div>
+              <p class="text-[14px] text-[#685E55] text-roboto mb-6">Kelola keamanan dan akses sistem</p>
+              
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-[12px] font-semibold mb-2 text-roboto">Ubah Kata Sandi</label>
+                  <input type="password" placeholder="Sandi saat ini" class="w-full bg-[#FBFAF9] border border-[#E4E0DD] rounded-xl px-3 py-2 text-sm text-roboto input-focus-ring mb-2">
+                  <input type="password" placeholder="Sandi baru" class="w-full bg-[#FBFAF9] border border-[#E4E0DD] rounded-xl px-3 py-2 text-sm text-roboto input-focus-ring">
+                </div>
+                <button class="w-full bg-[#18A576] text-white py-2 rounded-xl text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#148c63] text-roboto">
+                  <img src="./assets/IMG_20.svg" alt="Lock" class="w-3.5 h-3.5">
+                  Simpan Sandi Baru
+                </button>
+              </div>
+
+              <div class="my-6 border-t border-[#F6F5F4]"></div>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-2 mb-3">
+                  <img src="./assets/IMG_21.svg" alt="Bell" class="w-3.5 h-3.5 text-[#18A576]">
+                  <h5 class="text-[12px] font-semibold text-roboto">Preferensi Notifikasi</h5>
+                </div>
+                <div class="space-y-3">
+                  <label class="flex items-center justify-between cursor-pointer">
+                    <span class="text-sm text-[#685E55] text-roboto">Email Aktivitas</span>
+                    <input type="checkbox" checked>
+                  </label>
+                  <label class="flex items-center justify-between cursor-pointer">
+                    <span class="text-sm text-[#685E55] text-roboto">WhatsApp Log</span>
+                    <input type="checkbox" checked>
+                  </label>
+                  <label class="flex items-center justify-between cursor-pointer">
+                    <span class="text-sm text-[#685E55] text-roboto">Pengingat Absensi</span>
+                    <input type="checkbox">
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="bg-[#F6F5F4]/30 py-3 px-6 text-center">
+              <p class="text-[10px] text-[#685E55] text-roboto">Terakhir diubah: 14 Mei 2024, 09:22 WIB</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-auto border-t border-[#E4E0DD] py-6 px-6 text-center">
+        <p class="text-[12px] text-[#685E55] text-roboto">© 2026 PPTQ Nurul Iman - Sistem Informasi Sumber Daya Manusia</p>
+      </footer>
+    </main>
+  </div>
+
+</body>
+</html>

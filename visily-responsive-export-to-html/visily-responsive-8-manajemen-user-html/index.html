@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - Manajemen User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #334155;
+      background-color: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .nav-active {
+      background-color: #ecfdf5;
+      color: #1FAD66;
+      position: relative;
+    }
+
+    .nav-active::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      height: 60%;
+      width: 3px;
+      background-color: #1FAD66;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .text-xxs {
+      font-size: 0.65rem;
+      line-height: 1rem;
+    }
+
+    .focus-ring-emerald:focus {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1FAD66;
+    }
+
+    tr {
+      transition: background-color 0.15s ease-in-out;
+    }
+
+    .search-input-shadow {
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    /* Custom scrollbar for sidebar and main content */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- Main Layout Wrapper -->
+  <div class="flex flex-col min-h-screen">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full h-16 bg-white/60 backdrop-blur-md border-b border-[#DCE0E5] flex items-center px-4 lg:px-6 justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+          <img class="w-5 h-5" src="./assets/IMG_4.svg" alt="Logo Icon">
+        </div>
+        <span class="text-[#17823B] font-['Poppins'] text-lg font-bold hidden sm:block">HRIS PPTQ Nurul Iman</span>
+      </div>
+
+      <div class="flex-1 max-w-md mx-8 hidden md:block">
+        <div class="relative flex items-center w-full h-9 px-3 bg-white border border-[#E4E0DD] rounded-lg gap-2 search-input-shadow">
+          <img class="w-4 h-4 opacity-60" src="./assets/IMG_2.svg" alt="Search">
+          <input type="text" placeholder="Cari data..." class="w-full text-sm outline-none bg-transparent font-['Roboto']">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 lg:gap-6">
+        <div class="relative">
+          <img class="w-5 h-5 cursor-pointer" src="./assets/IMG_3.svg" alt="Notifications">
+          <div class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#DD3C3C] border-2 border-white rounded-full"></div>
+        </div>
+        
+        <div class="h-9 w-[1px] bg-[#E4E0DD] hidden sm:block"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium text-[#1D1A16] font-['Roboto']">Prof. Ahmad Fizi</p>
+            <p class="text-xs text-[#645F54] font-['Roboto']">Superadmin</p>
+          </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-[#E4E0DD]">
+            <img src="./assets/IMG_1.webp" class="w-full h-full object-cover" alt="User Avatar">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+      
+      <!-- Sidebar -->
+      <aside class="w-64 bg-[#F9FAFB] border-r border-[#DCE0E5] hidden lg:flex flex-col shrink-0">
+        <nav class="flex-1 py-4 px-3 space-y-1 overflow-y-auto">
+          <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-['Manrope'] font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_5.svg" alt="Dashboard">
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-['Manrope'] font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_6.svg" alt="Data Pegawai">
+            <span>Data Pegawai</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-['Manrope'] font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_7.svg" alt="Jadwal Mengajar">
+            <span>Jadwal Mengajar</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-['Manrope'] font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_8.svg" alt="Kehadiran">
+            <span>Kehadiran & Izin</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-['Manrope'] font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_9.svg" alt="Laporan">
+            <span>Laporan</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-['Manrope'] font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_10.svg" alt="Pengumuman">
+            <span>Atur Pengumuman</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 nav-active font-['Open_Sans'] font-semibold rounded-lg">
+            <img class="w-5 h-5" src="./assets/IMG_6.svg" alt="Manajemen User">
+            <span>Manajemen User</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-['Open_Sans'] font-medium rounded-lg hover:bg-gray-100 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_11.svg" alt="Roles">
+            <span>Manajemen Roles</span>
+          </a>
+        </nav>
+
+        <div class="p-4 border-t border-[#DCE0E5]">
+          <button class="flex items-center gap-3 px-3 py-2 w-full text-[#DD3C3C] font-['Manrope'] font-semibold rounded-lg hover:bg-red-50 transition-colors">
+            <img class="w-5 h-5" src="./assets/IMG_12.svg" alt="Logout">
+            <span>Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 flex flex-col overflow-hidden">
+        <div class="flex-1 overflow-y-auto p-4 lg:p-8">
+          
+          <!-- Page Header -->
+          <div class="mb-8">
+            <h1 class="text-2xl font-bold text-[#25221E] mb-1">Manajemen User</h1>
+            <p class="text-sm text-[#645F54] font-['Open_Sans']">Kelola data ustadz, ustadzah, dan staf operasional pondok.</p>
+          </div>
+
+          <div class="flex flex-col xl:flex-row gap-8">
+            
+            <!-- Left Side: Filters and Table -->
+            <div class="flex-1 min-w-0">
+              
+              <!-- Filter Bar -->
+              <div class="bg-white rounded-xl border border-[#E3E1DD] shadow-sm p-4 mb-6 flex flex-wrap items-center gap-3">
+                <div class="relative flex-1 min-w-[200px]">
+                  <img class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 opacity-50" src="./assets/IMG_2.svg" alt="Search">
+                  <input type="text" placeholder="Cari nama, NIP, atau email..." class="w-full pl-10 pr-4 py-2 bg-[#FAFAF9]/50 border border-[#E3E1DD] rounded-lg text-sm outline-none focus:border-[#1FAD66]">
+                </div>
+                
+                <button class="flex items-center gap-2 px-4 py-2 border border-dashed border-[#E3E1DD] rounded-lg text-sm font-medium text-[#25221E] hover:bg-gray-50">
+                  <img class="w-4 h-4" src="./assets/IMG_13.svg" alt="Role">
+                  <span>Peran: Semua</span>
+                </button>
+
+                <button class="px-4 py-2 border border-dashed border-[#E3E1DD] rounded-lg text-sm font-medium text-[#25221E] hover:bg-gray-50">
+                  Status: Aktif
+                </button>
+
+                <button class="flex items-center gap-2 px-4 py-2 border border-[#E3E1DD] rounded-lg text-sm font-medium text-[#25221E] hover:bg-gray-50">
+                  <img class="w-4 h-4" src="./assets/IMG_14.svg" alt="Export">
+                  <span>Export CSV</span>
+                </button>
+
+                <button class="flex items-center gap-2 px-4 py-2 bg-[#1FAD66] text-white rounded-lg text-sm font-semibold hover:bg-[#188a51] transition-colors ml-auto">
+                  <img class="w-4 h-4" src="./assets/IMG_15.svg" alt="Add">
+                  <span>Tambah Pengguna</span>
+                </button>
+              </div>
+
+              <!-- Table Container -->
+              <div class="bg-white rounded-xl border border-[#E3E1DD] shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-[#FAFAF9]/80 backdrop-blur-sm border-b border-[#E3E1DD]">
+                      <tr>
+                        <th class="p-4 w-10">
+                          <input type="checkbox" class="w-4 h-4 rounded border-[#565d6d]">
+                        </th>
+                        <th class="p-4 text-sm font-semibold text-[#645F54] font-['Open_Sans']">Nama Pengguna</th>
+                        <th class="p-4 text-sm font-semibold text-[#645F54] font-['Open_Sans']">NIP / ID</th>
+                        <th class="p-4 text-sm font-semibold text-[#645F54] font-['Open_Sans']">Peran</th>
+                        <th class="p-4 text-sm font-semibold text-[#645F54] font-['Open_Sans']">Status</th>
+                        <th class="p-4 text-sm font-semibold text-[#645F54] font-['Open_Sans']">Terakhir Aktif</th>
+                        <th class="p-4 text-right"></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#E3E1DD]">
+                      <!-- Row 1 (Selected) -->
+                      <tr class="bg-[#1FAD66]/5">
+                        <td class="p-4"><input type="checkbox" class="w-4 h-4 rounded border-[#565d6d]"></td>
+                        <td class="p-4">
+                          <div class="flex items-center gap-3">
+                            <img src="./assets/IMG_16.webp" class="w-9 h-9 rounded-full object-cover border border-emerald-100" alt="Avatar">
+                            <div>
+                              <p class="text-sm font-semibold text-[#25221E]">Ustadz Ahmad Fauzi, M.Pd</p>
+                              <p class="text-[11px] text-[#645F54]">ahmad.fauzi@nuruliman.or.id</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="p-4 text-[13px] text-[#25221E] font-['Roboto']">198801012023011001</td>
+                        <td class="p-4">
+                          <span class="px-3 py-0.5 border border-[#1FAD66] text-[#1FAD66] text-[10px] font-semibold rounded-full whitespace-nowrap">Ustadz / Pengajar</span>
+                        </td>
+                        <td class="p-4 text-xs font-semibold text-[#25221E]">Aktif</td>
+                        <td class="p-4 text-xs text-[#645F54]">10 Menit yang lalu</td>
+                        <td class="p-4 text-right">
+                          <button class="p-1 hover:bg-gray-200 rounded-md"><img class="w-4 h-4" src="./assets/IMG_17.svg" alt="Menu"></button>
+                        </td>
+                      </tr>
+                      <!-- Row 2 -->
+                      <tr class="hover:bg-gray-50">
+                        <td class="p-4"><input type="checkbox" class="w-4 h-4 rounded border-[#565d6d]"></td>
+                        <td class="p-4">
+                          <div class="flex items-center gap-3">
+                            <img src="./assets/IMG_18.webp" class="w-9 h-9 rounded-full object-cover" alt="Avatar">
+                            <div>
+                              <p class="text-sm font-semibold text-[#25221E]">Ustadzah Siti Aminah</p>
+                              <p class="text-[11px] text-[#645F54]">siti.aminah@nuruliman.or.id</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="p-4 text-[13px] text-[#25221E] font-['Roboto']">199005122023012002</td>
+                        <td class="p-4">
+                          <span class="px-3 py-0.5 border border-[#1FAD66] text-[#1FAD66] text-[10px] font-semibold rounded-full whitespace-nowrap">Ustadzah / Pengajar</span>
+                        </td>
+                        <td class="p-4 text-xs font-semibold text-[#25221E]">Aktif</td>
+                        <td class="p-4 text-xs text-[#645F54]">2 Jam yang lalu</td>
+                        <td class="p-4 text-right">
+                          <button class="p-1 hover:bg-gray-200 rounded-md"><img class="w-4 h-4" src="./assets/IMG_17.svg" alt="Menu"></button>
+                        </td>
+                      </tr>
+                      <!-- Row 3 -->
+                      <tr class="hover:bg-gray-50">
+                        <td class="p-4"><input type="checkbox" class="w-4 h-4 rounded border-[#565d6d]"></td>
+                        <td class="p-4">
+                          <div class="flex items-center gap-3">
+                            <img src="./assets/IMG_19.webp" class="w-9 h-9 rounded-full object-cover" alt="Avatar">
+                            <div>
+                              <p class="text-sm font-semibold text-[#25221E]">H. Lukman Hakim</p>
+                              <p class="text-[11px] text-[#645F54]">lukman.hakim@nuruliman.or.id</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="p-4 text-[13px] text-[#25221E] font-['Roboto']">198510202023011003</td>
+                        <td class="p-4">
+                          <span class="px-3 py-0.5 border border-[#0C78E4] text-[#0C78E4] text-[10px] font-semibold rounded-full whitespace-nowrap">Administrator Utama</span>
+                        </td>
+                        <td class="p-4 text-xs font-semibold text-[#25221E]">Aktif</td>
+                        <td class="p-4 text-xs text-[#645F54]">Online</td>
+                        <td class="p-4 text-right">
+                          <button class="p-1 hover:bg-gray-200 rounded-md"><img class="w-4 h-4" src="./assets/IMG_17.svg" alt="Menu"></button>
+                        </td>
+                      </tr>
+                      <!-- Row 4 -->
+                      <tr class="hover:bg-gray-50">
+                        <td class="p-4"><input type="checkbox" class="w-4 h-4 rounded border-[#565d6d]"></td>
+                        <td class="p-4">
+                          <div class="flex items-center gap-3">
+                            <img src="./assets/IMG_20.webp" class="w-9 h-9 rounded-full object-cover" alt="Avatar">
+                            <div>
+                              <p class="text-sm font-semibold text-[#25221E]">Budi Santoso</p>
+                              <p class="text-[11px] text-[#645F54]">budi.s@nuruliman.or.id</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="p-4 text-[13px] text-[#25221E] font-['Roboto']">199203152023011004</td>
+                        <td class="p-4">
+                          <span class="px-3 py-0.5 border border-[#1FAD66] text-[#1FAD66] text-[10px] font-semibold rounded-full whitespace-nowrap">Staf HRD</span>
+                        </td>
+                        <td class="p-4">
+                          <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 bg-[#E83030] rounded-full"></div>
+                            <span class="text-xs font-semibold text-[#25221E]">Nonaktif</span>
+                          </div>
+                        </td>
+                        <td class="p-4 text-xs text-[#645F54]">3 Hari yang lalu</td>
+                        <td class="p-4 text-right">
+                          <button class="p-1 hover:bg-gray-200 rounded-md"><img class="w-4 h-4" src="./assets/IMG_17.svg" alt="Menu"></button>
+                        </td>
+                      </tr>
+                      <!-- Row 5 -->
+                      <tr class="hover:bg-gray-50">
+                        <td class="p-4"><input type="checkbox" class="w-4 h-4 rounded border-[#565d6d]"></td>
+                        <td class="p-4">
+                          <div class="flex items-center gap-3">
+                            <img src="./assets/IMG_21.webp" class="w-9 h-9 rounded-full object-cover" alt="Avatar">
+                            <div>
+                              <p class="text-sm font-semibold text-[#25221E]">Ustadzah Fatimah Azzahra</p>
+                              <p class="text-[11px] text-[#645F54]">fatimah.az@nuruliman.or.id</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="p-4 text-[13px] text-[#25221E] font-['Roboto']">199507082023012005</td>
+                        <td class="p-4">
+                          <span class="px-3 py-0.5 border border-[#1FAD66] text-[#1FAD66] text-[10px] font-semibold rounded-full whitespace-nowrap">Ustadzah / Pengajar</span>
+                        </td>
+                        <td class="p-4 text-xs font-semibold text-[#25221E]">Aktif</td>
+                        <td class="p-4 text-xs text-[#645F54]">Kemarin, 16:30</td>
+                        <td class="p-4 text-right">
+                          <button class="p-1 hover:bg-gray-200 rounded-md"><img class="w-4 h-4" src="./assets/IMG_17.svg" alt="Menu"></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="bg-[#FAFAF9]/50 p-4 border-t border-[#E3E1DD] flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <span class="text-xs text-[#645F54] font-['Open_Sans']">Menampilkan 5 dari 124 pengguna</span>
+                  <div class="flex items-center gap-1">
+                    <button class="px-3 py-1.5 border border-[#E3E1DD] rounded-lg text-sm font-medium text-[#645F54] bg-white opacity-50 cursor-not-allowed">Sebelumnya</button>
+                    <button class="w-8 h-8 bg-[#1FAD66] text-white rounded-lg text-sm font-semibold">1</button>
+                    <button class="w-8 h-8 text-[#645F54] rounded-lg text-sm font-semibold hover:bg-gray-100">2</button>
+                    <button class="w-8 h-8 text-[#645F54] rounded-lg text-sm font-semibold hover:bg-gray-100">3</button>
+                    <button class="px-3 py-1.5 border border-[#E3E1DD] rounded-lg text-sm font-medium text-[#645F54] bg-white hover:bg-gray-50">Berikutnya</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: User Detail Panel -->
+            <aside class="w-full xl:w-[330px] shrink-0">
+              <div class="bg-white rounded-xl border border-[#E3E1DD] shadow-lg overflow-hidden flex flex-col h-full">
+                
+                <!-- Profile Header -->
+                <div class="bg-[#F2FDF7]/50 p-6 flex flex-col items-center border-b border-[#E3E1DD]">
+                  <div class="relative mb-4">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-md">
+                      <img src="./assets/IMG_22.webp" class="w-full h-full object-cover" alt="Profile">
+                    </div>
+                    <div class="absolute bottom-1 right-1 w-6 h-6 bg-white border-4 border-white rounded-full shadow-sm flex items-center justify-center">
+                      <div class="w-2 h-2 bg-[#1FAD66] rounded-full"></div>
+                    </div>
+                  </div>
+                  <h3 class="text-lg font-bold text-[#25221E] text-center mb-1">Ustadz Ahmad Fauzi, M.Pd</h3>
+                  <p class="text-sm font-medium text-[#645F54] text-center">198801012023011001</p>
+                </div>
+
+                <!-- Profile Details -->
+                <div class="flex-1 p-6 space-y-6 overflow-y-auto">
+                  
+                  <!-- Account Info -->
+                  <div>
+                    <div class="flex items-center gap-2 mb-4">
+                      <img class="w-3 h-3 text-[#1FAD66]" src="./assets/IMG_23.svg" alt="Shield">
+                      <span class="text-[11px] font-bold text-[#1FAD66] tracking-widest uppercase font-['Poppins']">Informasi Akun & Peran</span>
+                    </div>
+                    
+                    <div class="bg-[#F6F5F4]/30 border border-[#E3E1DD]/50 rounded-xl p-3 flex items-center justify-between mb-4">
+                      <span class="text-sm text-[#645F54]">Status Akun</span>
+                      <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold text-[#25221E]">AKTIF</span>
+                        <div class="w-11 h-6 bg-[#1FAD66] rounded-full relative cursor-pointer">
+                          <div class="absolute right-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow-sm"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="text-xs font-semibold text-[#645F54] mb-2">Peran Terdaftar</p>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="px-3 py-1 bg-[#1FAD66]/10 border border-[#1FAD66]/20 text-[#1FAD66] text-xs font-semibold rounded-full">Pengajar</span>
+                      <span class="px-3 py-1 border border-dashed border-[#E3E1DD] text-[#25221E] text-xs font-semibold rounded-full">Staff HRD</span>
+                      <span class="px-3 py-1 border border-dashed border-[#E3E1DD] text-[#25221E] text-xs font-semibold rounded-full">Pengurus Akademik</span>
+                    </div>
+                  </div>
+
+                  <!-- Job Info -->
+                  <div>
+                    <div class="flex items-center gap-2 mb-4">
+                      <img class="w-3 h-3 text-[#1FAD66]" src="./assets/IMG_24.svg" alt="Briefcase">
+                      <span class="text-[11px] font-bold text-[#1FAD66] tracking-widest uppercase font-['Poppins']">Informasi Pekerjaan</span>
+                    </div>
+                    <div class="space-y-3">
+                      <div>
+                        <p class="text-[11px] text-[#645F54]">Jabatan Struktural</p>
+                        <p class="text-sm font-medium text-[#25221E]">Kepala Bidang Tahfidz</p>
+                      </div>
+                      <div>
+                        <p class="text-[11px] text-[#645F54]">Unit Kerja</p>
+                        <p class="text-sm font-medium text-[#25221E]">Kesantrian</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Contact Info -->
+                  <div>
+                    <div class="flex items-center gap-2 mb-4">
+                      <img class="w-3 h-3 text-[#1FAD66]" src="./assets/IMG_25.svg" alt="Mail">
+                      <span class="text-[11px] font-bold text-[#1FAD66] tracking-widest uppercase font-['Poppins']">Kontak & Hubungan</span>
+                    </div>
+                    <div class="space-y-4">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-[#F6F5F4] rounded-full flex items-center justify-center">
+                          <img class="w-4 h-4 opacity-60" src="./assets/IMG_25.svg" alt="Email">
+                        </div>
+                        <div>
+                          <p class="text-[10px] text-[#645F54]">Email Institusi</p>
+                          <p class="text-sm font-medium text-[#25221E]">ahmad.fauzi@nuruliman.or.id</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-[#F6F5F4] rounded-full flex items-center justify-center">
+                          <img class="w-4 h-4 opacity-60" src="./assets/IMG_26.svg" alt="Phone">
+                        </div>
+                        <div>
+                          <p class="text-[10px] text-[#645F54]">Nomor WhatsApp</p>
+                          <p class="text-sm font-medium text-[#25221E]">0812-3456-7890</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="p-4 bg-[#F6F5F4]/20 border-t border-[#E3E1DD] space-y-2">
+                  <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-[#1FAD66] text-white rounded-lg text-sm font-semibold hover:bg-[#188a51] transition-colors">
+                    <img class="w-4 h-4" src="./assets/IMG_27.svg" alt="Save">
+                    <span>Simpan Perubahan</span>
+                  </button>
+                  <button class="w-full flex items-center justify-center gap-2 py-2.5 bg-white border border-[#E3E1DD] text-[#645F54] rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors">
+                    <img class="w-4 h-4" src="./assets/IMG_28.svg" alt="Reset">
+                    <span>Reset Kata Sandi</span>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="h-16 border-t border-[#DCE0E5] bg-white flex items-center px-8 justify-between shrink-0">
+          <span class="text-sm text-[#55616D] font-['Manrope']">© 2026 Nurul Iman HRIS. All rights reserved.</span>
+          <div class="flex items-center gap-6">
+            <a href="#" class="text-sm text-[#55616D] font-['Manrope'] hover:underline">Panduan Pengguna</a>
+            <a href="#" class="text-sm text-[#55616D] font-['Manrope'] hover:underline">Bantuan</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

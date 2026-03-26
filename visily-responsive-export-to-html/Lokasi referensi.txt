@@ -1,0 +1,16 @@
+Portal Login dalam keadaan login. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/1-employee-portal-logged-in.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-1-employee-portal-logged-in-html\index.html
+Portal Login saat user belum login. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/2-employee-portal-pre-log-in.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-2-employee-portal-pre-log-in-html\index.html
+Dashboard untuk halaman Admin. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/3-dashboard-admin.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-3-dashboard-admin-html\index.html
+Halaman Manajemen Pegawai. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/4-manajemen-pegawai.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-4-manajemen-pegawai-html\index.html
+Halaman Manajemen Jadwal. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/5-manajemen-jadwal.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-5-manajemen-jadwal-html\index.html
+Halaman Kehadiran dan Cuti. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/6-kehadiran-&-cuti.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-6-kehadiran-&-cuti-html\index.html
+Halaman Laporan. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/7-laporan.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-7-laporan-html\index.html
+Halaman Manajemen User. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/8-manajemen-user.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-8-manajemen-user-html\index.html
+Halaman Manajemen Roles. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/9-manajemen-roles.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-9-manajemen-roles-html\index.html
+Halaman Manajemen Roles ketika membuat role baru. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/10-manajemen-roles-ketika-create-new role.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-10-manajemen-roles-ketika-create-new-role-html\index.html
+Dashboard untuk halaman Employee (Karyawan). Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/11-dashboard-employee.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-11-dashboard-employee-html\index.html
+Halaman Jadwal Mengajar. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/12-jadwal-mengajar.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-12-jadwal-mengajar-html\index.html
+Halaman Kehadiran dan Cuti (versi employee). Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/13-kehadiran-&-cuti.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-13-kehadiran-&-cuti-html\index.html
+Halaman Profil Saya. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/14-profil-saya.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-14-profil-saya-html\index.html
+
+

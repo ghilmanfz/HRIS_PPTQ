@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - Manajemen Roles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    * {
+      transition: all 0.2s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .text-xxs {
+      font-size: 0.65rem;
+      line-height: 1rem;
+    }
+
+    .sidebar-gradient {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .card-shadow {
+      box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.05), 0px 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .active-role-indicator {
+      position: relative;
+    }
+
+    .active-role-indicator::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #1FAD66;
+      border-radius: 4px 0 0 4px;
+    }
+
+    input[type="checkbox"] {
+      cursor: pointer;
+      accent-color: #1FAD66;
+    }
+
+    .font-manrope {
+      font-family: "Manrope", sans-serif;
+    }
+
+    .font-opensans {
+      font-family: "Open Sans", sans-serif;
+    }
+    
+    .font-roboto {
+      font-family: "Roboto", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#F9FAFB] border-r border-[#DCE0E5] flex-col hidden lg:flex fixed h-full z-50">
+      <div class="p-4 flex items-center gap-3">
+        <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+          <svg data-svg-id="SVG_4" class="w-[22px] h-[22px] text-white" viewBox="0 0 24 24"></svg>
+        </div>
+        <span class="text-[#17823B] font-bold text-lg font-['Poppins']">HRIS PPTQ Nurul Iman</span>
+      </div>
+
+      <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-manrope rounded-lg hover:bg-gray-100">
+          <iconify-icon icon="lucide:layout-dashboard" width="20"></iconify-icon>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-manrope rounded-lg hover:bg-gray-100">
+          <iconify-icon icon="lucide:users" width="20"></iconify-icon>
+          <span>Data Pegawai</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-manrope rounded-lg hover:bg-gray-100">
+          <iconify-icon icon="lucide:calendar-days" width="20"></iconify-icon>
+          <span>Jadwal Mengajar</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-manrope rounded-lg hover:bg-gray-100">
+          <iconify-icon icon="lucide:clipboard-check" width="20"></iconify-icon>
+          <span>Kehadiran & Izin</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-manrope rounded-lg hover:bg-gray-100">
+          <iconify-icon icon="lucide:chart-column" width="20"></iconify-icon>
+          <span>Laporan</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-manrope rounded-lg hover:bg-gray-100">
+          <iconify-icon icon="lucide:badge-alert" width="20"></iconify-icon>
+          <span>Atur Pengumuman</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#645F54] font-medium font-opensans rounded-lg hover:bg-gray-100">
+          <iconify-icon icon="lucide:users" width="20"></iconify-icon>
+          <span>Manajemen User</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#1FAD66] bg-[#1FAD66]/10 font-medium font-opensans rounded-lg">
+          <svg data-svg-id="SVG_6" class="w-5 h-5 text-[#1FAD66]" viewBox="0 0 24 24"></svg>
+          <span>Manajemen Roles</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-[#DCE0E5]">
+        <button class="flex items-center gap-3 px-3 py-2 w-full text-[#DD3C3C] font-medium font-manrope rounded-lg hover:bg-red-50">
+          <iconify-icon icon="lucide:log-out" width="20"></iconify-icon>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 lg:ml-64 flex flex-col min-w-0">
+      <!-- Header -->
+      <header class="h-16 bg-white border-b border-[#E4E0DD] flex items-center justify-between px-4 lg:px-8 sticky top-0 z-40">
+        <div class="flex items-center gap-4 flex-1">
+          <button class="lg:hidden text-gray-600">
+            <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+          </button>
+          <div class="relative w-full max-w-xs">
+            <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-[#685E55]" width="16"></iconify-icon>
+            <input type="text" placeholder="Cari data..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#E4E0DD] rounded-xl text-sm font-roboto focus:outline-none focus:ring-1 focus:ring-[#1FAD66]">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <div class="relative">
+            <iconify-icon icon="lucide:bell" class="text-[#1D1A16]" width="20"></iconify-icon>
+            <span class="absolute -top-1 -right-1 w-2 h-2 bg-[#DD3C3C] border-2 border-white rounded-full"></span>
+          </div>
+          <div class="h-8 w-px bg-[#E4E0DD]"></div>
+          <div class="flex items-center gap-3">
+            <div class="text-right hidden sm:block">
+              <p class="text-sm font-medium text-[#1D1A16] font-roboto">Prof. Ahmad Fizi</p>
+              <p class="text-xs text-[#685E55] font-roboto">Superadmin</p>
+            </div>
+            <img src="./assets/IMG_1.webp" alt="avatar" class="w-9 h-9 rounded-full object-cover border border-gray-200">
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="flex-1 bg-[#FAFAF9] flex flex-col">
+        <!-- Sub Header -->
+        <div class="bg-white border-b border-[#E3E1DD] px-4 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 flex items-center justify-center text-[#1FAD66]">
+              <svg data-svg-id="SVG_6" class="w-6 h-6" viewBox="0 0 24 24"></svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-bold text-[#25221E] font-['Poppins'] leading-tight">Manajemen Hak Akses (Roles)</h1>
+              <p class="text-[11px] font-semibold text-[#645F54] uppercase tracking-widest font-opensans">Konfigurasi Peran & Perizinan Sistem</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="relative w-full md:w-64">
+              <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-[#645F54]" width="16"></iconify-icon>
+              <input type="text" placeholder="Cari peran atau akses..." class="w-full pl-10 pr-4 py-2 bg-[#F6F5F4]/50 border-none rounded-lg text-sm font-opensans focus:outline-none">
+            </div>
+            <button class="bg-[#1FAD66] text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-semibold font-opensans shadow-sm hover:bg-[#188a51] whitespace-nowrap">
+              <iconify-icon icon="lucide:plus" width="16"></iconify-icon>
+              Tambah Role Baru
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="flex-1 flex flex-col xl:flex-row overflow-hidden">
+          <!-- Left Column: Role List -->
+          <div class="w-full xl:w-[380px] bg-white border-r border-[#E3E1DD] flex flex-col">
+            <div class="p-6 flex-1 overflow-y-auto">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="text-sm font-bold text-[#645F54] uppercase tracking-wider font-['Poppins']">Daftar Peran</h2>
+                <span class="text-[10px] px-3 py-1 border border-[#E3E1DD] rounded-full text-[#25221E] font-opensans">Total 4 Roles</span>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Active Role -->
+                <div class="bg-[#1FAD66]/5 border border-[#1FAD66] rounded-xl p-4 active-role-indicator shadow-sm">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-sm font-bold text-[#1FAD66] font-['Poppins']">Administrator Utama</h3>
+                    <span class="text-[10px] font-bold bg-[#FAFAF9] px-2 py-0.5 rounded-full text-[#3E3A32] font-opensans">2 User</span>
+                  </div>
+                  <p class="text-xs text-[#645F54] font-opensans leading-relaxed">Akses penuh ke seluruh modul sistem HRIS tanpa batasan.</p>
+                </div>
+
+                <!-- Other Roles -->
+                <div class="bg-white border border-[#E3E1DD] rounded-xl p-4 hover:border-[#1FAD66] cursor-pointer">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-sm font-bold text-[#25221E] font-['Poppins']">Pengurus Akademik</h3>
+                    <span class="text-[10px] font-bold bg-[#FAFAF9] px-2 py-0.5 rounded-full text-[#3E3A32] font-opensans">5 User</span>
+                  </div>
+                  <p class="text-xs text-[#645F54] font-opensans leading-relaxed">Mengelola jadwal ustadz/ustadzah dan distribusi tugas mengajar.</p>
+                </div>
+
+                <div class="bg-white border border-[#E3E1DD] rounded-xl p-4 hover:border-[#1FAD66] cursor-pointer">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-sm font-bold text-[#25221E] font-['Poppins']">Staf HRD</h3>
+                    <span class="text-[10px] font-bold bg-[#FAFAF9] px-2 py-0.5 rounded-full text-[#3E3A32] font-opensans">3 User</span>
+                  </div>
+                  <p class="text-xs text-[#645F54] font-opensans leading-relaxed">Fokus pada administrasi data pegawai, presensi, dan pengelolaan cuti.</p>
+                </div>
+
+                <div class="bg-white border border-[#E3E1DD] rounded-xl p-4 hover:border-[#1FAD66] cursor-pointer">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-sm font-bold text-[#25221E] font-['Poppins']">Bendahara Pondok</h3>
+                    <span class="text-[10px] font-bold bg-[#FAFAF9] px-2 py-0.5 rounded-full text-[#3E3A32] font-opensans">2 User</span>
+                  </div>
+                  <p class="text-xs text-[#645F54] font-opensans leading-relaxed">Melihat laporan kehadiran dan beban kerja untuk keperluan penggajian.</p>
+                </div>
+
+                <div class="bg-white border border-[#E3E1DD] rounded-xl p-4 hover:border-[#1FAD66] cursor-pointer">
+                  <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-sm font-bold text-[#25221E] font-['Poppins']">Pengajar</h3>
+                    <span class="text-[10px] font-bold bg-[#FAFAF9] px-2 py-0.5 rounded-full text-[#3E3A32] font-opensans">2 User</span>
+                  </div>
+                  <p class="text-xs text-[#645F54] font-opensans leading-relaxed">Fokus Pada proses Mengajar Santri</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Note Section -->
+            <div class="p-4 bg-[#F6F5F4]/20 border-t border-[#E3E1DD]">
+              <div class="bg-white border border-[#E3E1DD] rounded-lg p-3 flex gap-3">
+                <iconify-icon icon="lucide:info" class="text-[#25221E] shrink-0 mt-0.5" width="16"></iconify-icon>
+                <p class="text-[11px] text-[#25221E] font-opensans leading-normal">
+                  <span class="font-bold">Catatan:</span> Perubahan hak akses akan berlaku bagi seluruh user yang terkait dengan peran tersebut setelah sesi login berikutnya.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Role Details -->
+          <div class="flex-1 p-6 lg:p-10 overflow-y-auto bg-[#FAFAF9]/50">
+            <!-- Role Header -->
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-8">
+              <div class="flex gap-4">
+                <div class="w-12 h-12 bg-[#1FAD66]/10 border border-[#1FAD66]/20 rounded-xl flex items-center justify-center text-[#1FAD66]">
+                  <svg data-svg-id="SVG_6" class="w-6 h-6" viewBox="0 0 24 24"></svg>
+                </div>
+                <div>
+                  <h2 class="text-2xl font-bold text-[#25221E] font-['Poppins']">Administrator Utama</h2>
+                  <p class="text-sm text-[#645F54] font-opensans mt-1">Akses penuh ke seluruh modul sistem HRIS tanpa batasan.</p>
+                  <div class="flex flex-wrap gap-3 mt-4">
+                    <div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-[#E3E1DD] rounded-full shadow-sm text-xs text-[#645F54] font-opensans">
+                      <iconify-icon icon="lucide:users-round" width="14"></iconify-icon>
+                      <span><span class="font-bold">2</span> Pengguna Terkait</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1.5 bg-white border border-[#E3E1DD] rounded-full shadow-sm text-xs text-[#645F54] font-opensans">
+                      <iconify-icon icon="lucide:clock" width="14"></iconify-icon>
+                      <span>Terakhir diperbarui: 12 Okt 2023</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button class="px-4 py-2 bg-white border border-[#E3E1DD] rounded-lg text-sm font-semibold text-[#25221E] font-opensans hover:bg-gray-50 flex items-center gap-2">
+                  <iconify-icon icon="lucide:x" width="16"></iconify-icon>
+                  Batal
+                </button>
+                <button class="px-4 py-2 bg-[#1FAD66] text-white rounded-lg text-sm font-semibold font-opensans hover:bg-[#188a51] flex items-center gap-2 shadow-sm">
+                  <iconify-icon icon="lucide:save" width="15"></iconify-icon>
+                  Simpan Perubahan
+                </button>
+              </div>
+            </div>
+
+            <!-- Permissions Table Card -->
+            <div class="bg-white rounded-xl border border-[#E3E1DD] shadow-sm overflow-hidden mb-8">
+              <div class="p-6 border-b border-[#E3E1DD] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-lg font-semibold text-[#25221E] font-opensans tracking-tight">Konfigurasi Hak Akses</h3>
+                  <p class="text-sm text-[#645F54] font-opensans mt-1">Tentukan tindakan apa saja yang diperbolehkan untuk peran ini.</p>
+                </div>
+                <button class="text-[#1FAD66] text-xs font-bold font-opensans hover:underline">Pilih Semua Hak Akses</button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left font-opensans">
+                  <thead class="bg-[#F6F5F4]/30 border-b border-[#E3E1DD]">
+                    <tr>
+                      <th class="px-6 py-3 text-[10px] font-bold text-[#645F54] uppercase tracking-widest">Modul / Fitur</th>
+                      <th class="px-4 py-3 text-[10px] font-bold text-[#645F54] uppercase tracking-widest text-center">Lihat (Read)</th>
+                      <th class="px-4 py-3 text-[10px] font-bold text-[#645F54] uppercase tracking-widest text-center">Tambah (Create)</th>
+                      <th class="px-4 py-3 text-[10px] font-bold text-[#645F54] uppercase tracking-widest text-center">Edit (Update)</th>
+                      <th class="px-4 py-3 text-[10px] font-bold text-[#645F54] uppercase tracking-widest text-center">Hapus (Delete)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E3E1DD]/50">
+                    <!-- Row 1 -->
+                    <tr>
+                      <td class="px-6 py-4">
+                        <p class="text-sm font-medium text-[#25221E]">Manajemen Pegawai</p>
+                        <p class="text-[11px] text-[#645F54]">Kelola hak akses modul manajemen pegawai</p>
+                      </td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr>
+                      <td class="px-6 py-4">
+                        <p class="text-sm font-medium text-[#25221E]">Jadwal & Tugas</p>
+                        <p class="text-[11px] text-[#645F54]">Kelola hak akses modul jadwal & tugas</p>
+                      </td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr>
+                      <td class="px-6 py-4">
+                        <p class="text-sm font-medium text-[#25221E]">Presensi & Kehadiran</p>
+                        <p class="text-[11px] text-[#645F54]">Kelola hak akses modul presensi & kehadiran</p>
+                      </td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                    </tr>
+                    <!-- Row 4 -->
+                    <tr>
+                      <td class="px-6 py-4">
+                        <p class="text-sm font-medium text-[#25221E]">Izin & Cuti</p>
+                        <p class="text-[11px] text-[#645F54]">Kelola hak akses modul izin & cuti</p>
+                      </td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                    </tr>
+                    <!-- Row 5 -->
+                    <tr>
+                      <td class="px-6 py-4">
+                        <p class="text-sm font-medium text-[#25221E]">Laporan Strategis</p>
+                        <p class="text-[11px] text-[#645F54]">Kelola hak akses modul laporan strategis</p>
+                      </td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                      <td class="px-4 py-4 text-center"><input type="checkbox" checked class="w-4 h-4"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Additional Settings -->
+            <div class="mb-10">
+              <h3 class="text-sm font-bold text-[#645F54] uppercase tracking-wider font-['Poppins'] mb-4">Pengaturan Tambahan</h3>
+              <div class="max-w-md bg-white border border-[#E3E1DD] rounded-xl p-4 shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <div class="w-10 h-10 bg-[#F97316]/10 rounded-full flex items-center justify-center text-[#EA580C]">
+                    <iconify-icon icon="lucide:settings" width="20"></iconify-icon>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-[#25221E] font-opensans">Bypass Approval</p>
+                    <p class="text-xs text-[#645F54] font-opensans">Izinkan peran ini menyetujui cuti sendiri.</p>
+                  </div>
+                </div>
+                <input type="checkbox" class="w-4 h-4 border-[#565d6d] rounded">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-[#DCE0E5] px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-[#55616D] font-manrope">© 2026 Nurul Iman HRIS. All rights reserved.</p>
+          <div class="flex items-center gap-8">
+            <a href="#" class="text-sm text-[#55616D] font-manrope hover:text-[#1FAD66]">Panduan Pengguna</a>
+            <a href="#" class="text-sm text-[#55616D] font-manrope hover:text-[#1FAD66]">Bantuan</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

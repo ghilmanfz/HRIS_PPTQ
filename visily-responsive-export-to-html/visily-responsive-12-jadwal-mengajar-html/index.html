@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - Jadwal Mengajar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: #334155;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #FBFAF9;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+    }
+    * { transition: all 0.2s ease; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .sidebar-active-gradient {
+      background: linear-gradient(90deg, rgba(24, 165, 118, 0.1) 0%, rgba(24, 165, 118, 0) 100%);
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 80px repeat(7, 1fr);
+    }
+    @media (max-width: 1024px) {
+      .schedule-grid {
+        grid-template-columns: 60px repeat(7, 150px);
+      }
+    }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="hidden lg:flex flex-col w-64 bg-white border-r border-[#E4E0DD] h-full shrink-0">
+    <div class="p-6 flex items-center gap-3">
+      <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+        <img src="./assets/IMG_1.svg" class="w-5 h-5" alt="Logo">
+      </div>
+      <span class="font-bold text-[#17823B] font-['Poppins'] text-lg leading-tight">HRIS PPTQ<br>Nurul Iman</span>
+    </div>
+
+    <nav class="flex-1 px-4 mt-4 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-[#685E55] font-medium text-sm rounded-xl hover:bg-gray-50">
+        <img src="./assets/IMG_2.svg" class="w-5 h-5" alt="Dashboard">
+        Dashboard
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-[#18A576] font-medium text-sm rounded-xl bg-[#F2FDF9] sidebar-active-gradient">
+        <img src="./assets/IMG_3.svg" class="w-5 h-5" alt="Jadwal Saya">
+        Jadwal Saya
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-[#685E55] font-medium text-sm rounded-xl hover:bg-gray-50">
+        <img src="./assets/IMG_4.svg" class="w-5 h-5" alt="Kehadiran">
+        Kehadiran & Cuti
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-[#685E55] font-medium text-sm rounded-xl hover:bg-gray-50">
+        <img src="./assets/IMG_5.svg" class="w-5 h-5" alt="Profil">
+        Profil Saya
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-[#E4E0DD] space-y-1">
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-[#685E55] font-medium text-sm rounded-xl hover:bg-gray-50">
+        <img src="./assets/IMG_6.svg" class="w-5 h-5" alt="Pengaturan">
+        Pengaturan
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 text-[#DD3C3C] font-medium text-sm rounded-xl hover:bg-red-50">
+        <img src="./assets/IMG_7.svg" class="w-5 h-5" alt="Keluar">
+        Keluar
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+    
+    <!-- Header -->
+    <header class="h-16 bg-white border-b border-[#E4E0DD] flex items-center justify-between px-4 lg:px-8 shrink-0">
+      <div class="flex items-center gap-4 flex-1">
+        <button class="lg:hidden p-2 text-gray-600">
+          <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+        </button>
+        <div class="relative max-w-xs w-full hidden md:block">
+          <img src="./assets/IMG_9.svg" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" alt="Search">
+          <input type="text" placeholder="Cari data..." class="w-full pl-10 pr-4 py-1.5 bg-white border border-[#E4E0DD] rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-[#18A576]">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="relative">
+          <img src="./assets/IMG_10.svg" class="w-5 h-5 cursor-pointer" alt="Notifications">
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[#DD3C3C] border-2 border-white rounded-full"></span>
+        </div>
+        <div class="h-8 w-px bg-[#E4E0DD]"></div>
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-semibold text-[#1D1A16]">Ust. Ahmad Fauzi</p>
+            <p class="text-xs text-[#685E55]">Pengajar Tahfidz</p>
+          </div>
+          <img src="./assets/IMG_8.webp" class="w-9 h-9 rounded-full object-cover border border-gray-100" alt="Avatar">
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Body -->
+    <main class="flex-1 overflow-y-auto p-4 lg:p-8">
+      <div class="max-w-[1200px] mx-auto space-y-6">
+        
+        <!-- Page Title & Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-[#1D1A16]">Jadwal Mengajar Saya</h1>
+            <div class="flex items-center gap-2 mt-1 text-[#685E55]">
+              <img src="./assets/IMG_13.svg" class="w-4 h-4" alt="Calendar">
+              <span class="text-sm">Periode: Pekan ke-3 September 2024</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center bg-white border border-[#E4E0DD] rounded-xl p-1">
+              <button class="p-1.5 hover:bg-gray-50 rounded-lg"><img src="./assets/IMG_11.svg" class="w-4 h-4" alt="Prev"></button>
+              <span class="px-4 text-sm font-medium text-[#1D1A16]">Minggu Ini</span>
+              <button class="p-1.5 hover:bg-gray-50 rounded-lg"><img src="./assets/IMG_12.svg" class="w-4 h-4" alt="Next"></button>
+            </div>
+            <button class="flex items-center gap-2 bg-[#18A576] text-white px-4 py-2 rounded-xl text-sm font-medium shadow-sm hover:bg-[#148e65]">
+              <img src="./assets/IMG_3.svg" class="w-4 h-4 brightness-0 invert" alt="Monthly">
+              Lihat Bulanan
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+          <!-- Left Sidebar: Filters -->
+          <aside class="w-full lg:w-64 shrink-0 space-y-8">
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <img src="./assets/IMG_16.svg" class="w-4 h-4" alt="Filter">
+                <h3 class="text-sm font-semibold text-[#1D1A16]">Filter Jadwal</h3>
+              </div>
+              
+              <div class="space-y-6">
+                <!-- Mata Pelajaran -->
+                <div>
+                  <p class="text-[10px] font-bold text-[#685E55] uppercase tracking-wider mb-3">Mata Pelajaran</p>
+                  <div class="space-y-2">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <div class="w-4 h-4 bg-[#1DC98F] rounded flex items-center justify-center">
+                        <img src="./assets/IMG_17.svg" class="w-2.5 h-2.5" alt="Checked">
+                      </div>
+                      <span class="text-sm text-[#1D1A16]">Tahfidz Al-Quran</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <div class="w-4 h-4 bg-[#1DC98F] rounded flex items-center justify-center">
+                        <img src="./assets/IMG_17.svg" class="w-2.5 h-2.5" alt="Checked">
+                      </div>
+                      <span class="text-sm text-[#1D1A16]">Bahasa Arab</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <div class="w-4 h-4 bg-[#1DC98F] rounded flex items-center justify-center">
+                        <img src="./assets/IMG_17.svg" class="w-2.5 h-2.5" alt="Checked">
+                      </div>
+                      <span class="text-sm text-[#1D1A16]">Fiqh Ibadah</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <div class="w-4 h-4 bg-[#1DC98F] rounded flex items-center justify-center">
+                        <img src="./assets/IMG_17.svg" class="w-2.5 h-2.5" alt="Checked">
+                      </div>
+                      <span class="text-sm text-[#1D1A16]">Hadits Arba’in</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="h-px bg-[#E4E0DD]"></div>
+
+                <!-- Tingkat Kelas -->
+                <div>
+                  <p class="text-[10px] font-bold text-[#685E55] uppercase tracking-wider mb-3">Tingkat Kelas</p>
+                  <div class="space-y-2">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <div class="w-4 h-4 bg-[#1DC98F] rounded flex items-center justify-center">
+                        <img src="./assets/IMG_17.svg" class="w-2.5 h-2.5" alt="Checked">
+                      </div>
+                      <span class="text-sm text-[#1D1A16]">Kelas 10</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <div class="w-4 h-4 bg-[#1DC98F] rounded flex items-center justify-center">
+                        <img src="./assets/IMG_17.svg" class="w-2.5 h-2.5" alt="Checked">
+                      </div>
+                      <span class="text-sm text-[#1D1A16]">Kelas 11</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <div class="w-4 h-4 bg-[#1DC98F] rounded flex items-center justify-center">
+                        <img src="./assets/IMG_17.svg" class="w-2.5 h-2.5" alt="Checked">
+                      </div>
+                      <span class="text-sm text-[#1D1A16]">Kelas 12</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="bg-[#F2FDF9] p-4 rounded-xl border border-[#18A576]/20">
+              <div class="flex items-center gap-2 mb-2">
+                <img src="./assets/IMG_18.svg" class="w-4 h-4" alt="Info">
+                <span class="text-xs font-bold text-[#18A576]">Informasi Pengganti</span>
+              </div>
+              <p class="text-xs text-[#0A4330]/80 leading-relaxed">
+                Gunakan tombol "Tukar" pada setiap sesi untuk mengajukan permohonan pengganti ke admin kurikulum.
+              </p>
+            </div>
+          </aside>
+
+          <!-- Main Schedule Grid -->
+          <div class="flex-1 min-w-0">
+            <div class="bg-white rounded-2xl border border-[#DCE0E5] shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <div class="min-w-[1000px]">
+                  <!-- Grid Header -->
+                  <div class="schedule-grid bg-[#F3F5F6]/50 border-b border-[#DCE0E5]">
+                    <div class="h-20 flex items-center justify-center border-r border-[#DCE0E5]">
+                      <img src="./assets/IMG_14.svg" class="w-4 h-4 text-[#55616D]" alt="Time">
+                    </div>
+                    <!-- Days -->
+                    <div class="h-20 flex flex-col items-center justify-center border-r border-[#DCE0E5]">
+                      <span class="text-[10px] font-bold text-[#55616D] uppercase tracking-widest mb-1">Senin</span>
+                      <div class="w-8 h-8 bg-[#14B866] rounded-full flex items-center justify-center text-white font-bold">21</div>
+                    </div>
+                    <div class="h-20 flex flex-col items-center justify-center border-r border-[#DCE0E5]">
+                      <span class="text-[10px] font-bold text-[#55616D] uppercase tracking-widest mb-1">Selasa</span>
+                      <span class="text-lg font-bold text-[#161A1D]">22</span>
+                    </div>
+                    <div class="h-20 flex flex-col items-center justify-center border-r border-[#DCE0E5]">
+                      <span class="text-[10px] font-bold text-[#55616D] uppercase tracking-widest mb-1">Rabu</span>
+                      <span class="text-lg font-bold text-[#161A1D]">23</span>
+                    </div>
+                    <div class="h-20 flex flex-col items-center justify-center border-r border-[#DCE0E5]">
+                      <span class="text-[10px] font-bold text-[#55616D] uppercase tracking-widest mb-1">Kamis</span>
+                      <span class="text-lg font-bold text-[#161A1D]">24</span>
+                    </div>
+                    <div class="h-20 flex flex-col items-center justify-center border-r border-[#DCE0E5]">
+                      <span class="text-[10px] font-bold text-[#55616D] uppercase tracking-widest mb-1">Jumat</span>
+                      <span class="text-lg font-bold text-[#161A1D]">25</span>
+                    </div>
+                    <div class="h-20 flex flex-col items-center justify-center border-r border-[#DCE0E5]">
+                      <span class="text-[10px] font-bold text-[#55616D] uppercase tracking-widest mb-1">Sabtu</span>
+                      <span class="text-lg font-bold text-[#161A1D]">26</span>
+                    </div>
+                    <div class="h-20 flex flex-col items-center justify-center">
+                      <span class="text-[10px] font-bold text-[#55616D] uppercase tracking-widest mb-1">Ahad</span>
+                      <span class="text-lg font-bold text-[#161A1D]">27</span>
+                    </div>
+                  </div>
+
+                  <!-- Grid Body -->
+                  <div class="divide-y divide-[#DCE0E5]">
+                    <!-- 07:00 Row -->
+                    <div class="schedule-grid">
+                      <div class="h-24 flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">07:00</div>
+                      <!-- Monday 07:00 -->
+                      <div class="p-2 border-r border-[#DCE0E5]">
+                        <div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-2 h-full flex flex-col justify-between">
+                          <div>
+                            <p class="text-[11px] font-bold text-[#1D4ED8]">Tahfidz Al-Quran</p>
+                            <div class="flex items-center gap-1 mt-0.5">
+                              <img src="./assets/IMG_15.svg" class="w-3 h-3" alt="User">
+                              <span class="text-[10px] text-[#1D4ED8]/80">Ustadz Ahmad Fauzi</span>
+                            </div>
+                          </div>
+                          <span class="inline-block w-fit px-1.5 py-0.5 bg-white/50 rounded-md text-[9px] font-bold text-[#161A1D]">7A</span>
+                        </div>
+                      </div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <!-- Wednesday 07:00 -->
+                      <div class="p-2 border-r border-[#DCE0E5]">
+                        <div class="bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl p-2 h-full flex flex-col justify-between">
+                          <div>
+                            <p class="text-[11px] font-bold text-[#047857]">Hadits Arba’in</p>
+                            <div class="flex items-center gap-1 mt-0.5">
+                              <img src="./assets/IMG_15.svg" class="w-3 h-3" alt="User">
+                              <span class="text-[10px] text-[#047857]/80">Ustadz Ahmad Fauzi</span>
+                            </div>
+                          </div>
+                          <span class="inline-block w-fit px-1.5 py-0.5 bg-white/50 rounded-md text-[9px] font-bold text-[#161A1D]">7B</span>
+                        </div>
+                      </div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <!-- Saturday 07:00 -->
+                      <div class="p-2 border-r border-[#DCE0E5]">
+                        <div class="bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl p-2 h-full flex flex-col justify-between">
+                          <div>
+                            <p class="text-[11px] font-bold text-[#1D4ED8]">Tahfidz Al-Quran</p>
+                            <div class="flex items-center gap-1 mt-0.5">
+                              <img src="./assets/IMG_15.svg" class="w-3 h-3" alt="User">
+                              <span class="text-[10px] text-[#1D4ED8]/80">Ustadz Zulkifli</span>
+                            </div>
+                          </div>
+                          <span class="inline-block w-fit px-1.5 py-0.5 bg-white/50 rounded-md text-[9px] font-bold text-[#161A1D]">10A</span>
+                        </div>
+                      </div>
+                      <div></div>
+                    </div>
+
+                    <!-- 08:00 Row -->
+                    <div class="schedule-grid">
+                      <div class="h-24 flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">08:00</div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <!-- Tuesday 08:00 -->
+                      <div class="p-2 border-r border-[#DCE0E5] bg-[#F3F5F6]/5">
+                        <div class="bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl p-2 h-full flex flex-col justify-between">
+                          <div>
+                            <p class="text-[11px] font-bold text-[#047857]">Fiqih Imriti</p>
+                            <div class="flex items-center gap-1 mt-0.5">
+                              <img src="./assets/IMG_15.svg" class="w-3 h-3" alt="User">
+                              <span class="text-[10px] text-[#047857]/80">Ustadz Mansur</span>
+                            </div>
+                          </div>
+                          <span class="inline-block w-fit px-1.5 py-0.5 bg-white/50 rounded-md text-[9px] font-bold text-[#161A1D]">9C</span>
+                        </div>
+                      </div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="bg-[#F3F5F6]/5"></div>
+                    </div>
+
+                    <!-- 09:00 Row -->
+                    <div class="schedule-grid">
+                      <div class="h-24 flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">09:00</div>
+                      <!-- Monday 09:00 -->
+                      <div class="p-2 border-r border-[#DCE0E5]">
+                        <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-2 h-full flex flex-col justify-between">
+                          <div>
+                            <p class="text-[11px] font-bold text-[#B45309]">Bahasa Arab</p>
+                            <div class="flex items-center gap-1 mt-0.5">
+                              <img src="./assets/IMG_15.svg" class="w-3 h-3" alt="User">
+                              <span class="text-[10px] text-[#B45309]/80">Ustadzah Siti Aminah</span>
+                            </div>
+                          </div>
+                          <span class="inline-block w-fit px-1.5 py-0.5 bg-white/50 rounded-md text-[9px] font-bold text-[#161A1D]">8B</span>
+                        </div>
+                      </div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <div class="border-r border-[#DCE0E5]"></div>
+                      <div></div>
+                    </div>
+
+                    <!-- 10:00 Row -->
+                    <div class="schedule-grid">
+                      <div class="h-24 flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">10:00</div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <!-- Friday 10:00 -->
+                      <div class="p-2 border-r border-[#DCE0E5] bg-[#F3F5F6]/5">
+                        <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-2 h-full flex flex-col justify-between">
+                          <div>
+                            <p class="text-[11px] font-bold text-[#334155]">Matematika</p>
+                            <div class="flex items-center gap-1 mt-0.5">
+                              <img src="./assets/IMG_15.svg" class="w-3 h-3" alt="User">
+                              <span class="text-[10px] text-[#334155]/80">Ustadzah Laila</span>
+                            </div>
+                          </div>
+                          <span class="inline-block w-fit px-1.5 py-0.5 bg-white/50 rounded-md text-[9px] font-bold text-[#161A1D]">8A</span>
+                        </div>
+                      </div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div>
+                      <div class="bg-[#F3F5F6]/5"></div>
+                    </div>
+
+                    <!-- Empty Rows for 11:00 - 14:00 -->
+                    <div class="schedule-grid h-24">
+                      <div class="flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">11:00</div>
+                      <div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div></div>
+                    </div>
+                    <div class="schedule-grid h-24">
+                      <div class="flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">12:00</div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="bg-[#F3F5F6]/5"></div>
+                    </div>
+                    <div class="schedule-grid h-24">
+                      <div class="flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">13:00</div>
+                      <div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div class="border-r border-[#DCE0E5]"></div><div></div>
+                    </div>
+                    <div class="schedule-grid h-24">
+                      <div class="flex items-start justify-center pt-4 border-r border-[#DCE0E5] bg-[#F3F5F6]/20 text-xs font-medium text-[#55616D]">14:00</div>
+                      <div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="border-r border-[#DCE0E5] bg-[#F3F5F6]/5"></div><div class="bg-[#F3F5F6]/5"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail Sesi Panel -->
+            <div class="mt-8 bg-white rounded-2xl border-l-4 border-[#18A576] shadow-md p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="flex-1">
+                <h2 class="text-lg font-bold text-[#1D1A16]">Detail Sesi: Tahfidz Al-Quran</h2>
+                <div class="flex flex-wrap items-center gap-6 mt-2 text-[#685E55]">
+                  <div class="flex items-center gap-1.5">
+                    <img src="./assets/IMG_14.svg" class="w-4 h-4" alt="Time">
+                    <span class="text-sm">07:30 - 09:00</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <img src="./assets/IMG_20.svg" class="w-4 h-4" alt="Location">
+                    <span class="text-sm">Masjid Utama</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <img src="./assets/IMG_21.svg" class="w-4 h-4" alt="Students">
+                    <span class="text-sm">25 Santri</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <button class="px-5 py-2 border border-[#E4E0DD] rounded-xl text-sm font-medium text-[#1D1A16] hover:bg-gray-50">Tutup</button>
+                <button class="flex items-center gap-2 px-5 py-2 border border-[#FAB938] rounded-xl text-sm font-medium text-[#FAB938] hover:bg-amber-50">
+                  <img src="./assets/IMG_19.svg" class="w-4 h-4" alt="Swap">
+                  Minta Tukar
+                </button>
+                <button class="flex items-center gap-2 px-5 py-2 bg-[#18A576] text-white rounded-xl text-sm font-medium hover:bg-[#148e65]">
+                  <img src="./assets/IMG_4.svg" class="w-4 h-4 brightness-0 invert" alt="Attendance">
+                  Absensi Santri
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="h-16 bg-white border-t border-[#E4E0DD] flex items-center justify-center px-8 shrink-0">
+      <p class="text-xs text-[#685E55]">© 2026 PPTQ Nurul Iman - Sistem Informasi Sumber Daya Manusia</p>
+    </footer>
+  </div>
+
+</body>
+</html>

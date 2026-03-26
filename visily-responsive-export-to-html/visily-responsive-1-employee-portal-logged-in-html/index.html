@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - SiSDM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #334155;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #ffffff;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .text-balance { text-wrap: balance; }
+    .soft-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04); }
+    .card-hover-effect { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover-effect:hover { transform: translateY(-2px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+    html { scroll-behavior: smooth; }
+    ::selection { background-color: rgba(16, 185, 129, 0.2); color: #065f46; }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#DCE0E5]">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-20 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+          <iconify-icon icon="lucide:book-open" class="text-white" width="20"></iconify-icon>
+        </div>
+        <span class="text-[#17823B] font-bold text-xl font-[Poppins]">HRIS PPTQ Nurul Iman</span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-4">
+        <div class="flex items-center gap-2 px-4 py-2 bg-white border border-[#E4E0DC] rounded-full shadow-sm">
+          <iconify-icon icon="lucide:calendar" class="text-[#13864D]" width="14"></iconify-icon>
+          <span class="text-[#1D1A16] font-medium text-sm font-[Jost]">14 Sya'ban 1445 H</span>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 bg-white border border-[#E4E0DC] rounded-full shadow-sm">
+          <iconify-icon icon="lucide:clock" class="text-[#13864D]" width="14"></iconify-icon>
+          <span class="text-[#1D1A16] font-medium text-sm font-[Jost]">11:52:58 WIB, Kamis, 21 September 2023</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 text-[#53616E] text-xs font-semibold font-['Open_Sans']">
+          <iconify-icon icon="lucide:book-open" width="14"></iconify-icon>
+          <span>Panduan</span>
+        </div>
+        <div class="w-px h-4 bg-[#DCE0E5]"></div>
+        <div class="flex items-center gap-2 text-[#53616E] text-xs font-semibold font-['Open_Sans']">
+          <iconify-icon icon="lucide:circle-help" width="14"></iconify-icon>
+          <span>Bantuan</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-[#F2FDF7] pt-12 pb-20">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-20 grid lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Hero Content -->
+      <div class="lg:col-span-7 space-y-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#F2FDF6] border border-[#17823B]/20 rounded-full">
+          <iconify-icon icon="lucide:shield-check" class="text-[#17823B]" width="12"></iconify-icon>
+          <span class="text-[#17823B] text-[10px] font-bold tracking-widest uppercase font-['Open_Sans']">Sistem Internal Resmi</span>
+        </div>
+
+        <h1 class="text-4xl lg:text-[48px] leading-tight font-extrabold text-[#151A1E]">
+          Sistem Informasi Sumber Daya Manusia <br>
+          <span class="text-[#17823B] font-['Open_Sans']">PPTQ Nurul Iman</span>
+        </h1>
+
+        <p class="text-[#53616E] text-lg leading-relaxed max-w-2xl font-['Open_Sans']">
+          Platform pusat pengelolaan administrasi dan operasional tenaga pengajar serta staf kependidikan. Dirancang untuk mendukung tata kelola SDM yang terstruktur dan transparan di lingkungan Pondok Pesantren Tahfidz Qur’an Nurul Iman.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-y-4 gap-x-8">
+          <div class="flex items-center gap-3">
+            <iconify-icon icon="lucide:circle-check" class="text-[#1fae7f]" width="20"></iconify-icon>
+            <span class="text-[#151A1E]/80 font-['Open_Sans']">Manajemen data ustadz, ustadzah, dan staf</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <iconify-icon icon="lucide:circle-check" class="text-[#1fae7f]" width="20"></iconify-icon>
+            <span class="text-[#151A1E]/80 font-['Open_Sans']">Jadwal mengajar & distribusi tugas</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <iconify-icon icon="lucide:circle-check" class="text-[#1fae7f]" width="20"></iconify-icon>
+            <span class="text-[#151A1E]/80 font-['Open_Sans']">Rekap kehadiran harian & bulanan</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <iconify-icon icon="lucide:circle-check" class="text-[#1fae7f]" width="20"></iconify-icon>
+            <span class="text-[#151A1E]/80 font-['Open_Sans']">Pengelolaan izin dan cuti terpusat</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <iconify-icon icon="lucide:circle-check" class="text-[#1fae7f]" width="20"></iconify-icon>
+            <span class="text-[#151A1E]/80 font-['Open_Sans']">Laporan beban kerja & produktivitas</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <iconify-icon icon="lucide:circle-check" class="text-[#1fae7f]" width="20"></iconify-icon>
+            <span class="text-[#151A1E]/80 font-['Open_Sans']">Dashboard monitoring pimpinan</span>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-[#1AB366]/10 flex items-center gap-4">
+          <div class="flex -space-x-3">
+            <img src="./assets/IMG_6.webp" alt="User" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+            <img src="./assets/IMG_10.webp" alt="User" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+            <img src="./assets/IMG_11.webp" alt="User" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+          </div>
+          <p class="text-[#53616E] text-sm font-['Open_Sans']">
+            <span class="text-[#151A1E] font-bold">120+</span> Pegawai aktif terdaftar dalam sistem
+          </p>
+        </div>
+      </div>
+
+      <!-- Profile Card -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="w-full max-w-[448px] bg-white rounded-2xl shadow-2xl border border-[#E0E2E6] p-8 space-y-6">
+          <div class="flex flex-col items-center text-center space-y-4">
+            <div class="relative">
+              <div class="w-[120px] h-[120px] rounded-full border-4 border-[#17823B]/10 overflow-hidden">
+                <img src="./assets/IMG_6.webp" alt="Ustadz Abdullah" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-[#151A1E] font-[Poppins]">Ustadz Abdullah, S.Pd.I</h2>
+              <p class="text-[#53616E] text-sm font-['Open_Sans']">Kepala Bidang Tahfidz</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-[#F2FDF6]/50 rounded-xl">
+              <span class="text-[#53616E] text-xs font-medium font-['Open_Sans']">ID Pegawai</span>
+              <span class="text-[#151A1E] text-sm font-bold font-['Open_Sans']">NI.2023.0801</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-[#F2FDF6]/50 rounded-xl">
+              <span class="text-[#53616E] text-xs font-medium font-['Open_Sans']">Status Sesi</span>
+              <div class="flex items-center gap-2">
+                <div class="w-2 h-2 bg-[#1AB366] rounded-full"></div>
+                <span class="text-[#1AB366] text-sm font-bold font-['Open_Sans']">Aktif</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 border border-[#DCE0E5] rounded-xl">
+              <p class="text-[#53616E] text-[10px] uppercase tracking-wider font-['Open_Sans']">Sisa Cuti</p>
+              <p class="text-[#17823B] text-lg font-bold font-['Open_Sans']">12 Hari</p>
+            </div>
+            <div class="p-4 border border-[#DCE0E5] rounded-xl">
+              <p class="text-[#53616E] text-[10px] uppercase tracking-wider font-['Open_Sans']">Kehadiran</p>
+              <p class="text-[#17823B] text-lg font-bold font-['Open_Sans']">98%</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <button class="w-full py-3 bg-[#17823B] text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#136d31] transition-colors">
+              <iconify-icon icon="lucide:log-in" width="18"></iconify-icon>
+              Masuk Ke Sistem
+            </button>
+            <button class="w-full py-3 bg-white text-[#E11D48] border border-[#E11D48]/20 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#FFF1F2] transition-colors">
+              <iconify-icon icon="lucide:log-out" width="18"></iconify-icon>
+              Keluar Sistem
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="max-w-[1440px] mx-auto px-6 lg:px-20 py-16 grid lg:grid-cols-12 gap-12">
+    
+    <!-- Left Column: Features & Announcements -->
+    <div class="lg:col-span-8 space-y-12">
+      
+      <!-- Features Section -->
+      <section>
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-1.5 h-8 bg-[#1AB366] rounded-full"></div>
+          <h2 class="text-2xl font-bold text-[#16181D] font-[Inter]">Fitur Utama Operasional</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Feature Card 1 -->
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-[#E0E2E6] card-hover-effect">
+            <div class="w-12 h-12 bg-[#1AB366]/10 rounded-xl flex items-center justify-center mb-6">
+              <iconify-icon icon="lucide:users" class="text-[#1AB366]" width="24"></iconify-icon>
+            </div>
+            <h3 class="text-lg font-bold text-[#16181D] mb-2 font-[Inter]">Manajemen Data Pegawai</h3>
+            <p class="text-[#343842] text-sm leading-relaxed font-[Inter]">Pengelolaan profil lengkap, riwayat pendidikan, kepangkatan, dan sertifikasi pendidik secara digital.</p>
+          </div>
+
+          <!-- Feature Card 2 -->
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-[#E0E2E6] card-hover-effect">
+            <div class="w-12 h-12 bg-[#1AB366]/10 rounded-xl flex items-center justify-center mb-6">
+              <iconify-icon icon="lucide:calendar" class="text-[#1AB366]" width="24"></iconify-icon>
+            </div>
+            <h3 class="text-lg font-bold text-[#16181D] mb-2 font-[Inter]">Jadwal & Distribusi</h3>
+            <p class="text-[#343842] text-sm leading-relaxed font-[Inter]">Sistem otomatisasi pembagian jam mengajar dan pemantauan beban kerja guru secara real-time.</p>
+          </div>
+
+          <!-- Feature Card 3 -->
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-[#E0E2E6] card-hover-effect">
+            <div class="w-12 h-12 bg-[#1AB366]/10 rounded-xl flex items-center justify-center mb-6">
+              <iconify-icon icon="lucide:clipboard-check" class="text-[#1AB366]" width="24"></iconify-icon>
+            </div>
+            <h3 class="text-lg font-bold text-[#16181D] mb-2 font-[Inter]">Rekap Kehadiran</h3>
+            <p class="text-[#343842] text-sm leading-relaxed font-[Inter]">Laporan presensi harian, keterlambatan, dan jam kerja efektif dengan sinkronisasi mesin absen.</p>
+          </div>
+
+          <!-- Feature Card 4 -->
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-[#E0E2E6] card-hover-effect">
+            <div class="w-12 h-12 bg-[#1AB366]/10 rounded-xl flex items-center justify-center mb-6">
+              <iconify-icon icon="lucide:file-text" class="text-[#1AB366]" width="24"></iconify-icon>
+            </div>
+            <h3 class="text-lg font-bold text-[#16181D] mb-2 font-[Inter]">Pengelolaan Izin & Cuti</h3>
+            <p class="text-[#343842] text-sm leading-relaxed font-[Inter]">Alur pengajuan izin sakit, cuti tahunan, dan keperluan dinas luar dengan persetujuan berjenjang.</p>
+          </div>
+        </div>
+
+        <!-- Dashboard Monitoring Card -->
+        <div class="mt-6 p-6 bg-white rounded-xl shadow-sm border border-[#E0E2E6] card-hover-effect">
+          <div class="flex items-start gap-6">
+            <div class="w-12 h-12 bg-[#1AB366]/10 rounded-xl flex items-center justify-center shrink-0">
+              <iconify-icon icon="lucide:layout-dashboard" class="text-[#1AB366]" width="24"></iconify-icon>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-[#16181D] mb-2 font-[Inter]">Dashboard Monitoring</h3>
+              <p class="text-[#343842] text-sm leading-relaxed font-[Inter]">Visualisasi data analitik performa institusi, statistik SDM, dan pencapaian target kerja tahunan dalam satu tampilan komprehensif.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Announcements Section -->
+      <section>
+        <div class="flex items-center justify-between mb-8 border-b border-[#E0E2E6] pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-1.5 h-8 bg-[#1AB366] rounded-full"></div>
+            <h2 class="text-2xl font-bold text-[#16181D] font-[Inter]">Pengumuman Terbaru</h2>
+          </div>
+          <button class="text-[#1AB366] text-sm font-medium flex items-center gap-2 hover:underline">
+            Lihat Semua <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E0E2E6] divide-y divide-[#E0E2E6]">
+          <!-- Announcement 1 -->
+          <div class="p-6 space-y-3">
+            <div class="flex items-center gap-4">
+              <span class="px-3 py-1 bg-[#f3f4f6] text-[#1F2228] text-[10px] font-bold rounded-full font-[Inter]">Akademik</span>
+              <div class="flex items-center gap-1.5 text-[#343842] text-xs font-[Inter]">
+                <iconify-icon icon="lucide:clock" width="12"></iconify-icon>
+                <span>2 jam yang lalu</span>
+              </div>
+            </div>
+            <h4 class="text-sm font-semibold text-[#16181D] font-[Inter]">Penyusunan Rencana Pelaksanaan Pembelajaran (RPP) Semester Genap 2024</h4>
+          </div>
+          <!-- Announcement 2 -->
+          <div class="p-6 space-y-3">
+            <div class="flex items-center gap-4">
+              <span class="px-3 py-1 bg-[#f3f4f6] text-[#1F2228] text-[10px] font-bold rounded-full font-[Inter]">SDM</span>
+              <div class="flex items-center gap-1.5 text-[#343842] text-xs font-[Inter]">
+                <iconify-icon icon="lucide:clock" width="12"></iconify-icon>
+                <span>Kemarin, 14:20</span>
+              </div>
+            </div>
+            <h4 class="text-sm font-semibold text-[#16181D] font-[Inter]">Update Kebijakan Tunjangan Kinerja dan Evaluasi Akhir Tahun</h4>
+          </div>
+          <!-- Announcement 3 -->
+          <div class="p-6 space-y-3">
+            <div class="flex items-center gap-4">
+              <span class="px-3 py-1 bg-[#f3f4f6] text-[#1F2228] text-[10px] font-bold rounded-full font-[Inter]">Event</span>
+              <div class="flex items-center gap-1.5 text-[#343842] text-xs font-[Inter]">
+                <iconify-icon icon="lucide:clock" width="12"></iconify-icon>
+                <span>12 Des 2023</span>
+              </div>
+            </div>
+            <h4 class="text-sm font-semibold text-[#16181D] font-[Inter]">Rapat Koordinasi Persiapan Milad Yayasan ke-25</h4>
+          </div>
+          <!-- Announcement 4 -->
+          <div class="p-6 space-y-3">
+            <div class="flex items-center gap-4">
+              <span class="px-3 py-1 bg-[#f3f4f6] text-[#1F2228] text-[10px] font-bold rounded-full font-[Inter]">Sistem</span>
+              <div class="flex items-center gap-1.5 text-[#343842] text-xs font-[Inter]">
+                <iconify-icon icon="lucide:clock" width="12"></iconify-icon>
+                <span>10 Des 2023</span>
+              </div>
+            </div>
+            <h4 class="text-sm font-semibold text-[#16181D] font-[Inter]">Pemeliharaan Rutin Server Portal (Downtime Terjadwal)</h4>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Sidebar -->
+    <aside class="lg:col-span-4 space-y-8">
+      
+      <!-- Quick Actions -->
+      <section class="bg-white rounded-xl shadow-sm border border-[#E0E2E6] p-6">
+        <div class="flex items-center gap-3 mb-6">
+          <iconify-icon icon="lucide:clock" class="text-[#1AB366]" width="20"></iconify-icon>
+          <h2 class="text-lg font-bold text-[#16181D] font-[Inter]">Aksi Cepat</h2>
+        </div>
+        <div class="space-y-3">
+          <button class="w-full flex items-center justify-between p-3 border border-[#E0E2E6] rounded-lg hover:bg-gray-50 transition-colors">
+            <div class="flex items-center gap-3">
+              <iconify-icon icon="lucide:file-text" class="text-[#16181D]" width="16"></iconify-icon>
+              <span class="text-sm font-medium text-[#16181D] font-[Inter]">Ajukan Cuti / Izin</span>
+            </div>
+            <iconify-icon icon="lucide:chevron-right" class="text-[#16181D]/50" width="16"></iconify-icon>
+          </button>
+          <button class="w-full flex items-center justify-between p-3 border border-[#E0E2E6] rounded-lg hover:bg-gray-50 transition-colors">
+            <div class="flex items-center gap-3">
+              <iconify-icon icon="lucide:calendar" class="text-[#16181D]" width="16"></iconify-icon>
+              <span class="text-sm font-medium text-[#16181D] font-[Inter]">Lihat Jadwal Saya</span>
+            </div>
+            <iconify-icon icon="lucide:chevron-right" class="text-[#16181D]/50" width="16"></iconify-icon>
+          </button>
+          <button class="w-full flex items-center justify-between p-3 border border-[#E0E2E6] rounded-lg hover:bg-gray-50 transition-colors">
+            <div class="flex items-center gap-3">
+              <iconify-icon icon="lucide:clipboard-check" class="text-[#16181D]" width="16"></iconify-icon>
+              <span class="text-sm font-medium text-[#16181D] font-[Inter]">Rekap Kehadiran</span>
+            </div>
+            <iconify-icon icon="lucide:chevron-right" class="text-[#16181D]/50" width="16"></iconify-icon>
+          </button>
+          <button class="w-full flex items-center justify-between p-3 border border-[#E0E2E6] rounded-lg hover:bg-gray-50 transition-colors">
+            <div class="flex items-center gap-3">
+              <iconify-icon icon="lucide:users" class="text-[#16181D]" width="16"></iconify-icon>
+              <span class="text-sm font-medium text-[#16181D] font-[Inter]">Kontak HR</span>
+            </div>
+            <iconify-icon icon="lucide:chevron-right" class="text-[#16181D]/50" width="16"></iconify-icon>
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="bg-white rounded-xl shadow-sm border border-[#E0E2E6] p-6">
+        <div class="flex items-center gap-3 mb-6">
+          <iconify-icon icon="lucide:bell" class="text-[#1AB366]" width="20"></iconify-icon>
+          <h2 class="text-lg font-bold text-[#16181D] font-[Inter]">Aktivitas Terakhir Saya</h2>
+        </div>
+        <div class="space-y-6 relative">
+          <!-- Timeline Line -->
+          <div class="absolute left-[3.5px] top-2 bottom-2 w-px bg-[#E0E2E6]"></div>
+          
+          <div class="relative pl-6 space-y-1">
+            <div class="absolute left-0 top-1.5 w-2 h-2 bg-[#1AB366] rounded-full"></div>
+            <p class="text-sm text-[#16181D] font-[Inter]">Pengajuan cuti tahunan disetujui oleh Kepala Bidang.</p>
+            <p class="text-[11px] text-[#343842] font-[Inter]">Tadi, 10:15</p>
+          </div>
+          <div class="relative pl-6 space-y-1">
+            <div class="absolute left-0 top-1.5 w-2 h-2 bg-[#1AB366] rounded-full"></div>
+            <p class="text-sm text-[#16181D] font-[Inter]">Berhasil memperbarui dokumen Sertifikat Pendidik (STR).</p>
+            <p class="text-[11px] text-[#343842] font-[Inter]">Kemarin, 16:45</p>
+          </div>
+          <div class="relative pl-6 space-y-1">
+            <div class="absolute left-0 top-1.5 w-2 h-2 bg-[#1AB366] rounded-full"></div>
+            <p class="text-sm text-[#16181D] font-[Inter]">Mengisi kuesioner evaluasi sarana prasarana.</p>
+            <p class="text-[11px] text-[#343842] font-[Inter]">09 Des 2023</p>
+          </div>
+          <div class="relative pl-6 space-y-1">
+            <div class="absolute left-0 top-1.5 w-2 h-2 bg-[#1AB366] rounded-full"></div>
+            <p class="text-sm text-[#16181D] font-[Inter]">Login terakhir dari perangkat Chrome (MacOS).</p>
+            <p class="text-[11px] text-[#343842] font-[Inter]">08 Des 2023</p>
+          </div>
+        </div>
+        <button class="mt-6 text-[#1AB366] text-xs font-medium hover:underline font-[Inter]">Lihat riwayat lengkap</button>
+      </section>
+
+      <!-- Help Section -->
+      <section class="bg-[#F2FDF7] rounded-xl shadow-sm border border-[#1AB366]/20 p-6">
+        <div class="flex items-center gap-3 mb-6">
+          <iconify-icon icon="lucide:circle-help" class="text-[#0A4326]" width="20"></iconify-icon>
+          <h2 class="text-lg font-bold text-[#0A4326] font-[Inter]">Bagian Bantuan</h2>
+        </div>
+        <div class="space-y-4 mb-6">
+          <div class="border-b border-[#1AB366]/20 pb-4">
+            <button class="w-full flex items-center justify-between text-left mb-2">
+              <span class="text-sm font-semibold text-[#0A4326] font-[Inter]">Bagaimana cara reset password?</span>
+              <iconify-icon icon="lucide:chevron-down" class="text-[#0A4326]" width="16"></iconify-icon>
+            </button>
+            <p class="text-xs text-[#0A4326]/80 leading-relaxed font-[Inter]">Anda dapat menghubungi admin IT sekolah atau menggunakan fitur 'Lupa Password' di halaman login jika email Anda sudah terverifikasi.</p>
+          </div>
+          <div class="border-b border-[#1AB366]/20 pb-4">
+            <button class="w-full flex items-center justify-between text-left">
+              <span class="text-sm font-semibold text-[#0A4326] font-[Inter]">Kapan batas pengajuan cuti?</span>
+              <iconify-icon icon="lucide:chevron-down" class="text-[#0A4326]" width="16"></iconify-icon>
+            </button>
+          </div>
+        </div>
+        <button class="w-full py-3 bg-[#1AB366] text-white rounded-lg font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#13864D] transition-colors">
+          <iconify-icon icon="lucide:phone-call" width="16"></iconify-icon>
+          Hubungi Tim HR
+        </button>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-[#E0E2E6] pt-16 pb-8">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-20">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
+        <!-- Brand Info -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-[#18A576] rounded-full flex items-center justify-center">
+              <iconify-icon icon="lucide:leaf" class="text-white" width="20"></iconify-icon>
+            </div>
+            <span class="text-[#18A576] font-bold text-xl font-[Inter]">Nurul Iman SiSDM</span>
+          </div>
+          <p class="text-[#343842] text-sm leading-relaxed max-w-xs font-[Inter]">
+            Membangun generasi berilmu dan beradab melalui tata kelola institusi yang modern dan transparan.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="lg:col-span-2 space-y-6">
+          <h4 class="text-[#1AB366] text-sm font-bold tracking-widest uppercase font-[Inter]">Navigasi</h4>
+          <ul class="space-y-3 text-[#343842] text-sm font-[Inter]">
+            <li><a href="#" class="hover:text-[#1AB366]">Beranda Portal</a></li>
+            <li><a href="#" class="hover:text-[#1AB366]">Struktur Organisasi</a></li>
+            <li><a href="#" class="hover:text-[#1AB366]">Kalender Akademik</a></li>
+          </ul>
+        </div>
+
+        <!-- Support Links -->
+        <div class="lg:col-span-2 space-y-6">
+          <h4 class="text-[#1AB366] text-sm font-bold tracking-widest uppercase font-[Inter]">Dukungan</h4>
+          <ul class="space-y-3 text-[#343842] text-sm font-[Inter]">
+            <li><a href="#" class="hover:text-[#1AB366]">Pusat Bantuan IT</a></li>
+            <li><a href="#" class="hover:text-[#1AB366]">Panduan Pengguna</a></li>
+            <li><a href="#" class="hover:text-[#1AB366]">Kebijakan Privasi</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="lg:col-span-4 space-y-6">
+          <h4 class="text-[#1AB366] text-sm font-bold tracking-widest uppercase font-[Inter]">Hubungi Kami</h4>
+          <ul class="space-y-3 text-[#343842] text-sm font-[Inter]">
+            <li>Email: it-support@insanmulia.edu</li>
+            <li>Telp: (021) 1234-5678</li>
+            <li>Internal Ext: 102 (HR)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 border-t border-[#E0E2E6]">
+        <p class="text-[#343842] text-xs font-medium font-[Inter]">
+          © 2026 Yayasan Pendidikan Insan Mulia. Seluruh hak cipta dilindungi.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - Laporan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #334155;
+      background-color: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .sidebar-item-active {
+      background: rgba(20, 184, 102, 0.1);
+      color: #14B866;
+      border-radius: 0.625rem;
+    }
+
+    .stat-card-shadow {
+      box-shadow: 0px 0px 2px 0px #171a1f14, 0px 0px 1px 0px #171a1f0d;
+    }
+
+    .text-rendering-optimize {
+      text-rendering: optimizeLegibility;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E4E0DD;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar-collapsed {
+        width: 80px;
+      }
+      .sidebar-collapsed span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 h-16 bg-white/60 backdrop-blur-md border-b border-[#DCE0E5] z-50 flex items-center px-4 lg:px-10">
+    <div class="flex items-center gap-2 w-64 shrink-0">
+      <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+        <img class="w-5 h-5 text-white" data-icon="Lucide_book-open_Outlined" src="./assets/IMG_4.svg" alt="Logo Icon">
+      </div>
+      <span class="text-[#17823B] font-[Poppins] text-lg font-bold hidden md:block">HRIS PPTQ Nurul Iman</span>
+    </div>
+
+    <div class="flex-1 flex items-center justify-between ml-4 lg:ml-10">
+      <div class="relative w-full max-w-xs hidden sm:block">
+        <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+          <img class="w-4 h-4 text-[#685E55]" data-icon="Lucide_search_Outlined" src="./assets/IMG_2.svg" alt="Search">
+        </div>
+        <input type="text" placeholder="Cari data..." class="w-full bg-white border border-[#E4E0DD] rounded-xl py-2 pl-10 pr-4 text-sm font-[Roboto] focus:outline-none focus:ring-1 focus:ring-[#14B866]">
+      </div>
+
+      <div class="flex items-center gap-6 ml-auto">
+        <div class="relative">
+          <img class="w-5 h-5 text-[#1D1A16]" data-icon="Lucide_bell_Outlined" src="./assets/IMG_3.svg" alt="Notifications">
+          <div class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#DD3C3C] border-2 border-[#FBFAF9] rounded-full"></div>
+        </div>
+        
+        <div class="flex items-center gap-3 pl-6 border-l border-[#E4E0DD]">
+          <div class="text-right hidden md:block">
+            <p class="text-sm font-medium text-[#1D1A16] font-[Roboto]">Prof. Ahmad Fizi</p>
+            <p class="text-xs text-[#685E55] font-[Roboto]">Superadmin</p>
+          </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-[#E4E0DD]">
+            <img src="./assets/IMG_1.webp" class="w-full h-full object-cover" alt="User Avatar">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 pt-16">
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-16 bottom-0 w-64 bg-[#F9FAFB] border-r border-[#DCE0E5] flex flex-col z-40 transition-all duration-300 hidden lg:flex">
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-[Manrope] hover:bg-gray-100 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_layout-dashboard_Outlined" src="./assets/IMG_5.svg" alt="Dashboard">
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-[Manrope] hover:bg-gray-100 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_users_Outlined" src="./assets/IMG_6.svg" alt="Data Pegawai">
+          <span>Data Pegawai</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-[Manrope] hover:bg-gray-100 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_calendar-days_Outlined" src="./assets/IMG_7.svg" alt="Jadwal Mengajar">
+          <span>Jadwal Mengajar</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-[Manrope] hover:bg-gray-100 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_clipboard-check_Outlined" src="./assets/IMG_8.svg" alt="Kehadiran & Izin">
+          <span>Kehadiran & Izin</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 sidebar-item-active font-medium font-[Manrope]">
+          <img class="w-5 h-5" data-icon="Lucide_chart-column_Outlined" src="./assets/IMG_9.svg" alt="Laporan">
+          <span>Laporan</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-[Manrope] hover:bg-gray-100 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_badge-alert_Outlined" src="./assets/IMG_10.svg" alt="Atur Pengumuman">
+          <span>Atur Pengumuman</span>
+        </a>
+        <div class="pt-4 pb-2">
+          <p class="px-3 text-[10px] font-bold text-[#55616D] uppercase tracking-wider">Settings</p>
+        </div>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#645F54] font-medium font-['Open_Sans'] text-sm hover:bg-gray-100 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_users_Outlined" src="./assets/IMG_6.svg" alt="Manajemen User">
+          <span>Manajemen User</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 text-[#55616D] font-medium font-['Open_Sans'] text-sm hover:bg-gray-100 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_shield-check_Outlined" src="./assets/IMG_11.svg" alt="Manajemen Roles">
+          <span>Manajemen Roles</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-[#DCE0E5]">
+        <button class="flex items-center gap-3 px-4 py-2 w-full text-[#DD3C3C] font-medium font-[Manrope] text-sm hover:bg-red-50 rounded-xl transition-colors">
+          <img class="w-5 h-5" data-icon="Lucide_log-out_Outlined" src="./assets/IMG_12.svg" alt="Keluar">
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 lg:ml-64 p-6 lg:p-10 bg-white">
+      <!-- Page Header -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold text-[#161A1D] tracking-tight">Laporan Kehadiran & Beban Kerja</h1>
+          <p class="text-[#55616D] font-[Manrope] mt-1">Analisis performa SDM dan distribusi tugas PPTQ Nurul Iman secara periodik.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="flex items-center gap-2 px-4 py-2 bg-white border border-[#DCE0E5] rounded-xl text-sm font-medium text-[#161A1D] font-[Manrope] hover:bg-gray-50 transition-colors">
+            <img class="w-4 h-4" data-icon="Lucide_file-down_Outlined" src="./assets/IMG_13.svg" alt="Export CSV">
+            Export CSV
+          </button>
+          <button class="flex items-center gap-2 px-4 py-2 bg-[#14B866] rounded-xl text-sm font-medium text-white font-[Manrope] hover:bg-[#119e58] transition-colors shadow-sm">
+            <img class="w-4 h-4" data-icon="Lucide_download_Outlined" src="./assets/IMG_14.svg" alt="Download PDF">
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <section class="bg-[#F9FAFB] border border-[#DCE0E5] rounded-xl p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-sm font-medium text-[#161A1D] font-[Manrope]">
+              <img class="w-4 h-4 text-[#14B866]" data-icon="Lucide_calendar_Outlined" src="./assets/IMG_15.svg" alt="Calendar">
+              Periode Laporan
+            </label>
+            <div class="relative">
+              <img class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#55616D]" data-icon="Lucide_calendar_Outlined" src="./assets/IMG_15.svg" alt="Calendar">
+              <input type="text" value="Januari 2024 - Juni 2024" class="w-full bg-white border border-[#DCE0E5] rounded-xl py-2 pl-10 pr-4 text-sm text-[#55616D] font-[Manrope] focus:outline-none">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-sm font-medium text-[#161A1D] font-[Manrope]">
+              <img class="w-4 h-4 text-[#14B866]" data-icon="Lucide_users_Outlined" src="./assets/IMG_6.svg" alt="Unit">
+              Unit Kerja
+            </label>
+            <div class="relative">
+              <select class="w-full bg-white border border-[#DCE0E5] rounded-xl py-2 px-4 text-sm text-[#55616D] font-[Manrope] appearance-none focus:outline-none">
+                <option>Semua Unit</option>
+              </select>
+              <img class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#55616D] pointer-events-none" data-icon="Lucide_chevron-down_Outlined" src="./assets/IMG_17.svg" alt="Dropdown">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-sm font-medium text-[#161A1D] font-[Manrope]">
+              <img class="w-4 h-4 text-[#14B866]" data-icon="Lucide_search_Outlined" src="./assets/IMG_2.svg" alt="Search">
+              Cari Pegawai
+            </label>
+            <input type="text" placeholder="Nama ustadz/ustadzah..." class="w-full bg-white border border-[#DCE0E5] rounded-xl py-2 px-4 text-sm text-[#55616D] font-[Manrope] focus:outline-none">
+          </div>
+
+          <div class="flex gap-3">
+            <button class="flex-1 flex items-center justify-center gap-2 bg-[#14B866] text-white py-2 px-4 rounded-xl text-sm font-medium font-[Manrope] hover:bg-[#119e58] transition-colors">
+              <svg data-svg-id="SVG_16" class="w-4 h-4" viewBox="0 0 16 16"></svg>
+              Terapkan
+            </button>
+            <button class="flex-1 bg-white border border-[#14B866] text-[#14B866] py-2 px-4 rounded-xl text-sm font-medium font-[Manrope] hover:bg-green-50 transition-colors">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white border border-[#DCE0E5] rounded-xl p-6 flex justify-between items-start stat-card-shadow">
+          <div>
+            <p class="text-sm font-medium text-[#55616D] font-[Manrope]">Rata-rata Kehadiran</p>
+            <h3 class="text-2xl font-bold text-[#161A1D] mt-1">93.4%</h3>
+            <p class="text-xs font-medium text-[#161A1D] mt-2 font-[Manrope]">+2.1% dari bulan lalu</p>
+          </div>
+          <div class="w-12 h-12 bg-[#14B866]/10 rounded-full flex items-center justify-center">
+            <img class="w-6 h-6 text-[#161A1D]" data-icon="Lucide_trending-up_Outlined" src="./assets/IMG_18.svg" alt="Trending">
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#DCE0E5] rounded-xl p-6 flex justify-between items-start stat-card-shadow">
+          <div>
+            <p class="text-sm font-medium text-[#55616D] font-[Manrope]">Total Jam Kerja Unit</p>
+            <h3 class="text-2xl font-bold text-[#161A1D] mt-1">1,230 Jam</h3>
+            <p class="text-xs font-medium text-[#14B866] mt-2 font-[Manrope]">Periode: Jan - Jun 2024</p>
+          </div>
+          <div class="w-12 h-12 bg-[#14B866]/10 rounded-full flex items-center justify-center">
+            <img class="w-6 h-6 text-[#14B866]" data-icon="Lucide_briefcase_Outlined" src="./assets/IMG_19.svg" alt="Workload">
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#DCE0E5] rounded-xl p-6 flex justify-between items-start stat-card-shadow">
+          <div>
+            <p class="text-sm font-medium text-[#55616D] font-[Manrope]">Pegawai Teladan</p>
+            <h3 class="text-2xl font-bold text-[#161A1D] mt-1">Ustadz Fauzi</h3>
+            <p class="text-xs font-medium text-[#F7D56E] mt-2 font-[Manrope]">Kehadiran 98% (Sempurna)</p>
+          </div>
+          <div class="w-12 h-12 bg-[#14B866]/10 rounded-full flex items-center justify-center">
+            <img class="w-6 h-6 text-[#F7D56E]" data-icon="Lucide_circle-check_Outlined" src="./assets/IMG_20.svg" alt="Top Employee">
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Monthly Trend Chart -->
+        <div class="bg-white border border-[#DCE0E5] rounded-xl p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-lg font-semibold text-[#161A1D] font-[Manrope]">Tren Kehadiran Bulanan</h4>
+            <span class="px-2.5 py-0.5 bg-[#14B866]/10 text-[#14B866] text-[10px] font-bold rounded-full font-[Manrope]">Jan - Jun 2024</span>
+          </div>
+          <p class="text-sm text-[#55616D] font-[Manrope] mb-6">Persentase kehadiran seluruh unit dalam 6 bulan terakhir</p>
+          <div class="h-[300px] w-full relative">
+            <img src="./assets/IMG_21.svg" class="w-full h-full object-contain" alt="Monthly Trend Chart">
+          </div>
+        </div>
+
+        <!-- Workload Distribution Chart -->
+        <div class="bg-white border border-[#DCE0E5] rounded-xl p-6">
+          <h4 class="text-lg font-semibold text-[#161A1D] font-[Manrope] mb-1">Distribusi Beban Kerja per Unit</h4>
+          <p class="text-sm text-[#55616D] font-[Manrope] mb-6">Total akumulasi jam kerja berdasarkan kategori unit</p>
+          <div class="h-[300px] w-full relative">
+            <img src="./assets/IMG_22.svg" class="w-full h-full object-contain" alt="Workload Distribution Chart">
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Report Table -->
+      <section class="bg-white border border-[#DCE0E5] rounded-xl overflow-hidden">
+        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="text-xl font-bold text-[#161A1D] font-[Outfit]">Detail Laporan Pegawai</h4>
+            <p class="text-sm text-[#55616D] font-[Manrope] mt-1">Data mentah performa individu berdasarkan filter yang diterapkan.</p>
+          </div>
+          <div class="bg-[#F9FAFB] border border-[#DCE0E5] rounded-xl p-1 flex">
+            <button class="px-4 py-1.5 bg-white rounded-lg text-xs font-bold text-[#1C2126] font-[Manrope] shadow-sm">Kehadiran</button>
+            <button class="px-4 py-1.5 text-xs font-bold text-[#161A1D] font-[Manrope] hover:bg-gray-100 rounded-lg transition-colors">Beban Kerja</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#DCE0E5] bg-white">
+                <th class="px-6 py-4 text-sm font-medium text-[#55616D] font-[Manrope] text-center w-16">No</th>
+                <th class="px-6 py-4 text-sm font-semibold text-[#161A1D] font-[Manrope]">Nama Pegawai</th>
+                <th class="px-6 py-4 text-sm font-semibold text-[#161A1D] font-[Manrope]">Unit Kerja</th>
+                <th class="px-6 py-4 text-sm font-semibold text-[#161A1D] font-[Manrope]">Beban Kerja</th>
+                <th class="px-6 py-4 text-sm font-semibold text-[#161A1D] font-[Manrope] text-center">Kehadiran (%)</th>
+                <th class="px-6 py-4 text-sm font-semibold text-[#161A1D] font-[Manrope]">Predikat Performa</th>
+                <th class="px-6 py-4 text-sm font-medium text-[#55616D] font-[Manrope] text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#DCE0E5]">
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-5 text-sm text-[#55616D] font-medium text-center">1</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] font-[Manrope]">Ustadz Ahmad Fauzi</td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-[#14B866]/5 border border-[#14B866]/20 text-[#14B866] text-xs rounded-full font-[Manrope]">Tahfizh</span>
+                </td>
+                <td class="px-6 py-5 text-sm text-[#55616D] font-[Manrope]">24 Jam/Minggu</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] text-center font-[Manrope]">98%</td>
+                <td class="px-6 py-5">
+                  <span class="text-xs font-medium text-[#161A1D] font-[Manrope]">Sangat Baik</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <img class="w-4 h-4 text-[#161A1D]" data-icon="Lucide_file-text_Outlined" src="./assets/IMG_23.svg" alt="Detail">
+                  </button>
+                </td>
+              </tr>
+              <tr class="bg-[#F3F5F6]/30 hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-5 text-sm text-[#55616D] font-medium text-center">2</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] font-[Manrope]">Ustadzah Siti Aminah</td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-[#14B866]/5 border border-[#14B866]/20 text-[#14B866] text-xs rounded-full font-[Manrope]">Madrasah</span>
+                </td>
+                <td class="px-6 py-5 text-sm text-[#55616D] font-[Manrope]">22 Jam/Minggu</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] text-center font-[Manrope]">95%</td>
+                <td class="px-6 py-5">
+                  <span class="px-2.5 py-0.5 bg-[#14B866]/10 text-[#14B866] text-xs font-medium rounded-full font-[Manrope]">Baik</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <img class="w-4 h-4 text-[#161A1D]" data-icon="Lucide_file-text_Outlined" src="./assets/IMG_23.svg" alt="Detail">
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-5 text-sm text-[#55616D] font-medium text-center">3</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] font-[Manrope]">Ustadz Ridwan Hakim</td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-[#14B866]/5 border border-[#14B866]/20 text-[#14B866] text-xs rounded-full font-[Manrope]">Madrasah</span>
+                </td>
+                <td class="px-6 py-5 text-sm text-[#55616D] font-[Manrope]">26 Jam/Minggu</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] text-center font-[Manrope]">92%</td>
+                <td class="px-6 py-5">
+                  <span class="px-2.5 py-0.5 bg-[#14B866]/10 text-[#14B866] text-xs font-medium rounded-full font-[Manrope]">Baik</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <img class="w-4 h-4 text-[#161A1D]" data-icon="Lucide_file-text_Outlined" src="./assets/IMG_23.svg" alt="Detail">
+                  </button>
+                </td>
+              </tr>
+              <tr class="bg-[#F3F5F6]/30 hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-5 text-sm text-[#55616D] font-medium text-center">4</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] font-[Manrope]">Ustadzah Laila Sari</td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-[#14B866]/5 border border-[#14B866]/20 text-[#14B866] text-xs rounded-full font-[Manrope]">Administrasi</span>
+                </td>
+                <td class="px-6 py-5 text-sm text-[#55616D] font-[Manrope]">40 Jam/Minggu</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] text-center font-[Manrope]">88%</td>
+                <td class="px-6 py-5">
+                  <span class="text-xs font-medium text-[#161A1D] font-[Manrope]">Cukup</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <img class="w-4 h-4 text-[#161A1D]" data-icon="Lucide_file-text_Outlined" src="./assets/IMG_23.svg" alt="Detail">
+                  </button>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-5 text-sm text-[#55616D] font-medium text-center">5</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] font-[Manrope]">Ustadz Yusuf Mansur</td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-1 bg-[#14B866]/5 border border-[#14B866]/20 text-[#14B866] text-xs rounded-full font-[Manrope]">Tahfizh</span>
+                </td>
+                <td class="px-6 py-5 text-sm text-[#55616D] font-[Manrope]">20 Jam/Minggu</td>
+                <td class="px-6 py-5 text-sm font-bold text-[#161A1D] text-center font-[Manrope]">96%</td>
+                <td class="px-6 py-5">
+                  <span class="text-xs font-medium text-[#161A1D] font-[Manrope]">Sangat Baik</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                    <img class="w-4 h-4 text-[#161A1D]" data-icon="Lucide_file-text_Outlined" src="./assets/IMG_23.svg" alt="Detail">
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="p-4 border-t border-[#DCE0E5] bg-[#F3F5F6]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-[#55616D] font-[Manrope]">Menampilkan 5 dari 124 data pegawai</p>
+          <div class="flex items-center gap-2">
+            <button class="px-3 py-1.5 bg-white border border-[#DCE0E5] rounded-lg text-sm font-medium text-[#161A1D] opacity-50 cursor-not-allowed font-[Manrope]">Previous</button>
+            <div class="flex items-center gap-1">
+              <button class="w-8 h-8 flex items-center justify-center bg-[#14B866] text-white rounded-lg text-sm font-medium font-[Manrope]">1</button>
+              <button class="w-8 h-8 flex items-center justify-center bg-white border border-[#DCE0E5] text-[#161A1D] rounded-lg text-sm font-medium hover:bg-gray-50 font-[Manrope]">2</button>
+              <button class="w-8 h-8 flex items-center justify-center bg-white border border-[#DCE0E5] text-[#161A1D] rounded-lg text-sm font-medium hover:bg-gray-50 font-[Manrope]">3</button>
+              <span class="px-1 text-[#55616D]">...</span>
+            </div>
+            <button class="px-3 py-1.5 bg-white border border-[#DCE0E5] rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-50 font-[Manrope]">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="lg:ml-64 bg-white border-t border-[#DCE0E5] py-6 px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-[#55616D] font-[Manrope]">© 2026 Nurul Iman HRIS. All rights reserved.</p>
+    <div class="flex items-center gap-6">
+      <a href="#" class="text-sm text-[#55616D] font-[Manrope] hover:text-[#14B866] transition-colors">Panduan Pengguna</a>
+      <a href="#" class="text-sm text-[#55616D] font-[Manrope] hover:text-[#14B866] transition-colors">Bantuan</a>
+    </div>
+  </footer>
+
+</body>
+</html>

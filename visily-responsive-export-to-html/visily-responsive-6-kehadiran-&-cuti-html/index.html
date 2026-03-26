@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - Kehadiran & Izin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #55616D;
+      background-color: #F9FAFB;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      color: #161A1D;
+      letter-spacing: -0.02em;
+    }
+
+    .card-shadow {
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    .interactive-transition {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .table-row-hover:hover {
+      background-color: #f8fafc;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .focus-ring-primary:focus {
+      outline: 2px solid #14B866;
+      outline-offset: 2px;
+    }
+
+    .sidebar-active {
+      background-color: rgba(20, 184, 102, 0.1);
+      color: #14B866;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen overflow-x-hidden">
+
+  <!-- Sidebar -->
+  <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-[#F9FAFB] border-r border-[#DCE0E5] transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+    <div class="flex flex-col h-full">
+      <!-- Logo Section -->
+      <div class="p-6 flex items-center gap-3">
+        <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+          <img class="w-5 h-5" src="./assets/IMG_4.svg" alt="Logo Icon">
+        </div>
+        <span class="text-[#17823B] font-[Poppins] font-bold text-lg leading-tight">HRIS PPTQ Nurul Iman</span>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 px-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[#55616D] font-medium hover:bg-gray-100 interactive-transition">
+          <img class="w-5 h-5" src="./assets/IMG_5.svg" alt="Dashboard">
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[#55616D] font-medium hover:bg-gray-100 interactive-transition">
+          <img class="w-5 h-5" src="./assets/IMG_6.svg" alt="Data Pegawai">
+          <span>Data Pegawai</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[#55616D] font-medium hover:bg-gray-100 interactive-transition">
+          <img class="w-5 h-5" src="./assets/IMG_7.svg" alt="Jadwal Mengajar">
+          <span>Jadwal Mengajar</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl sidebar-active font-medium interactive-transition">
+          <img class="w-5 h-5" src="./assets/IMG_8.svg" alt="Kehadiran & Izin">
+          <span>Kehadiran & Izin</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[#55616D] font-medium hover:bg-gray-100 interactive-transition">
+          <img class="w-5 h-5" src="./assets/IMG_9.svg" alt="Laporan">
+          <span>Laporan</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[#55616D] font-medium hover:bg-gray-100 interactive-transition">
+          <img class="w-5 h-5" src="./assets/IMG_10.svg" alt="Atur Pengumuman">
+          <span>Atur Pengumuman</span>
+        </a>
+        
+        <div class="pt-4 pb-2">
+          <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[#645F54] font-medium font-['Open_Sans'] hover:bg-gray-100 interactive-transition">
+            <img class="w-5 h-5" src="./assets/IMG_6.svg" alt="Manajemen User">
+            <span>Manajemen User</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[#55616D] font-medium font-['Open_Sans'] hover:bg-gray-100 interactive-transition">
+            <img class="w-5 h-5" src="./assets/IMG_11.svg" alt="Manajemen Roles">
+            <span>Manajemen Roles</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Logout -->
+      <div class="p-4 border-t border-[#DCE0E5]">
+        <button class="flex items-center gap-3 w-full px-3 py-2 rounded-xl text-[#DD3C3C] font-medium hover:bg-red-50 interactive-transition">
+          <img class="w-5 h-5" src="./assets/IMG_12.svg" alt="Keluar">
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 lg:ml-64 flex flex-col min-h-screen">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-40 h-16 bg-white/80 backdrop-blur-md border-b border-[#DCE0E5] px-4 lg:px-10 flex items-center justify-between">
+      <div class="flex items-center gap-4 flex-1">
+        <!-- Mobile Menu Toggle -->
+        <button class="lg:hidden p-2 text-gray-600">
+          <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+        </button>
+        
+        <!-- Search Bar -->
+        <div class="relative max-w-xs w-full hidden md:block">
+          <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+            <img class="w-4 h-4" src="./assets/IMG_2.svg" alt="Search">
+          </div>
+          <input type="text" placeholder="Cari data..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#E4E0DD] rounded-xl text-sm focus:ring-2 focus:ring-[#14B866] focus:outline-none interactive-transition">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <!-- Notifications -->
+        <div class="relative">
+          <img class="w-5 h-5 cursor-pointer" src="./assets/IMG_3.svg" alt="Notifications">
+          <div class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#DD3C3C] border-2 border-white rounded-full"></div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="flex items-center gap-3 border-l border-[#E4E0DD] pl-6">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium text-[#1D1A16] font-[Roboto]">Prof. Ahmad Fizi</p>
+            <p class="text-xs text-[#685E55] font-[Roboto]">Superadmin</p>
+          </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-gray-200">
+            <img src="./assets/IMG_1.webp" alt="User Avatar" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="flex-1 p-4 lg:p-10 space-y-8">
+      
+      <!-- Page Title & Semester Selector -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl">Kehadiran & Izin</h1>
+          <p class="text-[#55616D] mt-1">Kelola presensi harian dan permohonan ketidakhadiran staf.</p>
+        </div>
+        <div class="flex items-center gap-2 px-4 py-2 bg-white border border-[#DCE0E5] rounded-full text-sm font-medium text-[#55616D] card-shadow">
+          <img class="w-4 h-4 text-[#14B866]" src="./assets/IMG_13.svg" alt="Calendar">
+          <span>Semester Genap 2023/2024</span>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Total Pegawai -->
+        <div class="bg-white p-6 rounded-xl border border-[#DCE0E5] card-shadow flex justify-between items-start">
+          <div>
+            <p class="text-sm font-medium text-[#55616D]">Total Pegawai</p>
+            <h2 class="text-2xl mt-2">42</h2>
+          </div>
+          <div class="w-12 h-12 bg-[#14B866]/10 rounded-full flex items-center justify-center">
+            <img class="w-6 h-6" src="./assets/IMG_14.svg" alt="User Check">
+          </div>
+        </div>
+        <!-- Hadir Hari Ini -->
+        <div class="bg-white p-6 rounded-xl border border-[#DCE0E5] card-shadow flex justify-between items-start">
+          <div>
+            <p class="text-sm font-medium text-[#55616D]">Hadir Hari Ini</p>
+            <h2 class="text-2xl mt-2">38</h2>
+          </div>
+          <img class="w-6 h-6 mt-3" src="./assets/IMG_15.svg" alt="Circle Check">
+        </div>
+        <!-- Izin/Sakit -->
+        <div class="bg-white p-6 rounded-xl border border-[#DCE0E5] card-shadow flex justify-between items-start">
+          <div>
+            <p class="text-sm font-medium text-[#55616D]">Izin/Sakit</p>
+            <h2 class="text-2xl mt-2">3</h2>
+          </div>
+          <img class="w-6 h-6 mt-3" src="./assets/IMG_16.svg" alt="Clock">
+        </div>
+        <!-- Alpa -->
+        <div class="bg-white p-6 rounded-xl border border-[#DCE0E5] card-shadow flex justify-between items-start">
+          <div>
+            <p class="text-sm font-medium text-[#55616D]">Alpa/Tanpa Kabar</p>
+            <h2 class="text-2xl mt-2">1</h2>
+          </div>
+          <div class="w-12 h-12 bg-[#DD3C3C]/10 rounded-full flex items-center justify-center">
+            <img class="w-6 h-6" src="./assets/IMG_17.svg" alt="User Minus">
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="inline-flex p-1 bg-white border border-[#DCE0E5] rounded-xl card-shadow">
+        <button class="px-6 py-2 bg-white rounded-lg text-sm font-semibold text-[#161A1D] shadow-sm flex items-center gap-2">
+          <img class="w-4 h-4" src="./assets/IMG_8.svg" alt="Rekap">
+          Rekap Harian
+        </button>
+        <button class="px-6 py-2 rounded-lg text-sm font-medium text-[#55616D] hover:bg-gray-50 flex items-center gap-2 interactive-transition">
+          <img class="w-4 h-4" src="./assets/IMG_13.svg" alt="Pengajuan">
+          Pengajuan Izin/Cuti
+        </button>
+      </div>
+
+      <!-- Main Table Card -->
+      <div class="bg-white rounded-xl border border-[#DCE0E5] card-shadow overflow-hidden">
+        <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl">Input Kehadiran Harian</h3>
+            <p class="text-sm text-[#55616D] mt-1">Senin, 20 Mei 2024 - Semester Genap</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="relative w-full md:w-64">
+              <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                <img class="w-4 h-4" src="./assets/IMG_2.svg" alt="Search">
+              </div>
+              <input type="text" placeholder="Cari ustadz/ustadzah..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#DCE0E5] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#14B866] interactive-transition">
+            </div>
+            <button class="p-2 border border-[#DCE0E5] rounded-xl hover:bg-gray-50 interactive-transition">
+              <img class="w-4 h-4" src="./assets/IMG_18.svg" alt="Filter">
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F3F5F6]/50 border-y border-[#DCE0E5]">
+                <th class="px-6 py-3 text-sm font-medium text-[#55616D]">Pegawai</th>
+                <th class="px-6 py-3 text-sm font-medium text-[#55616D]">Waktu Datang</th>
+                <th class="px-6 py-3 text-sm font-medium text-[#55616D]">Status Saat Ini</th>
+                <th class="px-6 py-3 text-sm font-medium text-[#55616D] text-right">Tindakan Cepat</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#DCE0E5]">
+              <!-- Row 1 -->
+              <tr class="table-row-hover interactive-transition">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#eadffe] overflow-hidden">
+                      <img src="./assets/IMG_19.webp" alt="Ahmad Fauzi" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-[#161A1D]">Ustadz Ahmad Fauzi</p>
+                      <p class="text-xs text-[#55616D]">Pengajar Tahfidz</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-sm font-medium text-[#161A1D]">07:05</td>
+                <td class="px-6 py-4">
+                  <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold text-[#161A1D]">Hadir</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_15.svg" alt="Hadir"> Hadir
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_16.svg" alt="Izin"> Izin
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#DD3C3C] hover:bg-red-50 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_20.svg" alt="Alpa"> Alpa
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Row 2 -->
+              <tr class="table-row-hover interactive-transition">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#e8f9e5] overflow-hidden">
+                      <img src="./assets/IMG_21.webp" alt="Siti Aminah" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-[#161A1D]">Ustadzah Siti Aminah</p>
+                      <p class="text-xs text-[#55616D]">Guru Bahasa Arab</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-sm font-medium text-[#161A1D]">07:15</td>
+                <td class="px-6 py-4">
+                  <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold text-[#161A1D]">Hadir</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_15.svg" alt="Hadir"> Hadir
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_16.svg" alt="Izin"> Izin
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#DD3C3C] hover:bg-red-50 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_20.svg" alt="Alpa"> Alpa
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Row 3 -->
+              <tr class="table-row-hover interactive-transition">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#e6e5f9] overflow-hidden">
+                      <img src="./assets/IMG_22.webp" alt="Yusuf Mansur" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-[#161A1D]">Ustadz Yusuf Mansur</p>
+                      <p class="text-xs text-[#55616D]">Pengajar Fiqh</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-sm font-medium text-[#161A1D]">-</td>
+                <td class="px-6 py-4">
+                  <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold text-[#161A1D]">Izin</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_15.svg" alt="Hadir"> Hadir
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_16.svg" alt="Izin"> Izin
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#DD3C3C] hover:bg-red-50 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_20.svg" alt="Alpa"> Alpa
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Row 4 -->
+              <tr class="table-row-hover interactive-transition">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#e5eefd] overflow-hidden">
+                      <img src="./assets/IMG_23.webp" alt="Laila Sari" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-[#161A1D]">Ustadzah Laila Sari</p>
+                      <p class="text-xs text-[#55616D]">Guru Hadits</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-sm font-medium text-[#161A1D]">-</td>
+                <td class="px-6 py-4">
+                  <span class="px-3 py-1 border border-dashed border-[#DCE0E5] rounded-full text-xs font-semibold text-[#161A1D]">Belum Absen</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_15.svg" alt="Hadir"> Hadir
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_16.svg" alt="Izin"> Izin
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#DD3C3C] hover:bg-red-50 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_20.svg" alt="Alpa"> Alpa
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Row 5 -->
+              <tr class="table-row-hover interactive-transition">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#f9e5fb] overflow-hidden">
+                      <img src="./assets/IMG_24.webp" alt="Ridwan Kamil" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-[#161A1D]">Ustadz Ridwan Kamil</p>
+                      <p class="text-xs text-[#55616D]">Staf Administrasi</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-sm font-medium text-[#161A1D]">07:20</td>
+                <td class="px-6 py-4">
+                  <span class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold text-[#161A1D]">Hadir</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2">
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_15.svg" alt="Hadir"> Hadir
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#161A1D] hover:bg-gray-100 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_16.svg" alt="Izin"> Izin
+                    </button>
+                    <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-[#DD3C3C] hover:bg-red-50 interactive-transition">
+                      <img class="w-4 h-4" src="./assets/IMG_20.svg" alt="Alpa"> Alpa
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Footer Action -->
+        <div class="p-6 flex justify-end">
+          <button class="px-6 py-2.5 bg-[#14B866] text-white rounded-xl text-sm font-semibold hover:bg-[#119e57] interactive-transition focus-ring-primary">
+            Simpan Rekap Hari Ini
+          </button>
+        </div>
+      </div>
+
+      <!-- Info Box -->
+      <div class="bg-white p-5 rounded-xl border border-[#DCE0E5] card-shadow flex gap-4">
+        <div class="flex-shrink-0 mt-0.5">
+          <img class="w-5 h-5" src="./assets/IMG_25.svg" alt="Alert">
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold text-[#161A1D]">Informasi Pencatatan Manual</h4>
+          <p class="text-sm text-[#161A1D] mt-1 leading-relaxed">
+            Pencatatan manual dilakukan jika terdapat kendala pada sistem absensi biometrik. Pastikan untuk mencantumkan waktu kedatangan yang valid agar tidak mempengaruhi perhitungan beban kerja di laporan bulanan.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto bg-white border-t border-[#DCE0E5] px-4 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-[#55616D]">© 2026 Nurul Iman HRIS. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-sm text-[#55616D] hover:text-[#14B866] interactive-transition">Panduan Pengguna</a>
+        <a href="#" class="text-sm text-[#55616D] hover:text-[#14B866] interactive-transition">Bantuan</a>
+      </div>
+    </footer>
+
+  </main>
+
+</body>
+</html>

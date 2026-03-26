@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HRIS PPTQ Nurul Iman - Kehadiran & Cuti</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-smoothing: grayscale;
+      color: #1D1A16;
+      background-color: #FBFAF9;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .font-poppins { font-family: "Poppins", sans-serif; }
+    .font-roboto { font-family: "Roboto", sans-serif; }
+    .font-inter { font-family: "Inter", sans-serif; }
+
+    * { transition: all 0.2s ease; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .table-row-hover:hover { background-color: #f8fafc; }
+    
+    .clock-display {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+    }
+
+    .sidebar-active {
+      background-color: #F2FDF9;
+      color: #18A576;
+    }
+  </style>
+</head>
+<body class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="hidden lg:flex flex-col w-64 bg-white border-r border-[#E4E0DD] fixed h-full z-50">
+    <div class="p-4 flex items-center gap-3">
+      <div class="w-8 h-8 bg-[#17823B] rounded-full flex items-center justify-center">
+        <img src="./assets/IMG_1.svg" alt="Logo" class="w-5.5 h-5.5">
+      </div>
+      <h1 class="text-[#17823B] text-lg font-bold leading-tight">HRIS PPTQ Nurul Iman</h1>
+    </div>
+
+    <nav class="mt-8 px-4 flex-grow space-y-1">
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] font-medium font-roboto hover:bg-gray-50">
+        <img src="./assets/IMG_2.svg" alt="Dashboard" class="w-5 h-5">
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] font-medium font-roboto hover:bg-gray-50">
+        <img src="./assets/IMG_3.svg" alt="Jadwal" class="w-5 h-5">
+        <span>Jadwal Saya</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl sidebar-active font-medium font-roboto">
+        <img src="./assets/IMG_4.svg" alt="Kehadiran" class="w-5 h-5">
+        <span>Kehadiran & Cuti</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] font-medium font-roboto hover:bg-gray-50">
+        <img src="./assets/IMG_5.svg" alt="Profil" class="w-5 h-5">
+        <span>Profil Saya</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-[#E4E0DD] space-y-1">
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#685E55] font-medium font-roboto hover:bg-gray-50">
+        <img src="./assets/IMG_6.svg" alt="Settings" class="w-5 h-5">
+        <span>Pengaturan</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-[#DD3C3C] font-medium font-roboto hover:bg-red-50">
+        <img src="./assets/IMG_7.svg" alt="Logout" class="w-5 h-5">
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col lg:ml-64 min-w-0">
+    
+    <!-- Header -->
+    <header class="h-16 bg-white border-b border-[#E4E0DD] flex items-center justify-between px-4 lg:px-10 sticky top-0 z-40">
+      <div class="flex items-center gap-4 flex-1">
+        <button class="lg:hidden p-2 text-gray-600">
+          <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+        </button>
+        <div class="relative max-w-xs w-full">
+          <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+            <img src="./assets/IMG_9.svg" alt="Search" class="w-4 h-4">
+          </div>
+          <input type="text" placeholder="Cari data..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#E4E0DD] rounded-xl text-sm font-roboto focus:outline-none focus:ring-2 focus:ring-[#18A576]/20">
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="relative">
+          <img src="./assets/IMG_10.svg" alt="Notifications" class="w-5 h-5 cursor-pointer">
+          <div class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#DD3C3C] border-2 border-white rounded-full"></div>
+        </div>
+        <div class="h-8 w-px bg-[#E4E0DD]"></div>
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-medium font-roboto leading-none">Ust. Ahmad Fauzi</p>
+            <p class="text-[12px] text-[#685E55] font-roboto mt-1">Pengajar Tahfidz</p>
+          </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-[#E4E0DD]">
+            <img src="./assets/IMG_8.webp" alt="Avatar" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="p-4 lg:p-10 flex-grow overflow-y-auto">
+      
+      <!-- Top Cards -->
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-10">
+        <!-- Map Card -->
+        <div class="xl:col-span-2 bg-white rounded-xl shadow-[0px_2px_4px_0px_#8A80750f] overflow-hidden border border-[#E4E0DD]/50">
+          <div class="p-6 flex items-start justify-between">
+            <div class="flex gap-3">
+              <img src="./assets/IMG_12.svg" alt="Map" class="w-5 h-5 mt-1">
+              <div>
+                <h2 class="text-lg font-semibold font-roboto">Lokasi Presensi</h2>
+                <p class="text-sm text-[#685E55] font-roboto mt-1">PPTQ Nurul Iman - Gedung Utama Lantai 1</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1 border border-[#E4E0DD] rounded-full">
+              <img src="./assets/IMG_11.svg" alt="Check" class="w-3 h-3">
+              <span class="text-[12px] font-semibold font-roboto">Dalam Radius (15m)</span>
+            </div>
+          </div>
+          <div class="relative h-60 bg-[#F6F5F4]">
+            <img src="./assets/IMG_13.webp" alt="Map View" class="w-full h-full object-cover opacity-80">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="relative">
+                <div class="absolute -inset-12 bg-[#18A576]/20 rounded-full animate-pulse"></div>
+                <div class="w-12 h-12 bg-[#18A576] rounded-full shadow-lg flex items-center justify-center relative z-10">
+                  <img src="./assets/IMG_14.svg" alt="Pin" class="w-6 h-6">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Card -->
+        <div class="bg-white rounded-xl shadow-[0px_2px_4px_0px_#8A80750f] flex flex-col border border-[#E4E0DD]/50">
+          <div class="p-6">
+            <div class="flex gap-3 mb-1">
+              <img src="./assets/IMG_15.svg" alt="Timer" class="w-5 h-5 mt-1">
+              <h2 class="text-lg font-semibold font-roboto">Presensi Hari Ini</h2>
+            </div>
+            <p class="text-sm text-[#685E55] font-roboto ml-8">Kamis, 26 Oktober 2023</p>
+            
+            <div class="mt-10 text-center">
+              <div class="text-[48px] font-bold font-inter clock-display leading-none">03.23.35</div>
+              <div class="flex items-center justify-center gap-1.5 mt-3 text-[#685E55]">
+                <img src="./assets/IMG_16.svg" alt="Clock" class="w-4 h-4">
+                <span class="text-sm font-roboto">Waktu Server Indonesia (WIB)</span>
+              </div>
+            </div>
+
+            <button class="w-full mt-8 bg-[#18A576] text-white py-4 rounded-xl font-semibold text-lg shadow-[0px_4px_8px_0px_#8A807514] hover:bg-[#148c64] active:scale-[0.98]">
+              Check In Sekarang
+            </button>
+          </div>
+          
+          <div class="mt-auto bg-[#F6F5F4]/30 border-t border-[#E4E0DD] p-4 flex items-center gap-2">
+            <img src="./assets/IMG_17.svg" alt="Alert" class="w-4 h-4">
+            <p class="text-[12px] text-[#685E55] font-roboto">Pastikan GPS aktif sebelum melakukan presensi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs and Table Section -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div class="inline-flex p-1 bg-[#F6F5F4] rounded-xl w-fit">
+          <button class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-[#685E55] hover:bg-white/50">
+            <img src="./assets/IMG_18.svg" alt="Plus" class="w-4 h-4">
+            <span>Pengajuan Baru</span>
+          </button>
+          <button class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-white shadow-sm">
+            <img src="./assets/IMG_19.svg" alt="History" class="w-4 h-4">
+            <span>Riwayat & Status</span>
+          </button>
+        </div>
+        <div class="text-sm italic text-[#685E55] font-roboto">
+          Sisa Jatah Cuti Tahunan: <span class="font-bold text-[#1D1A16] not-italic">8 Hari</span>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="bg-white rounded-xl shadow-[0px_2px_4px_0px_#8A80750f] border border-[#E4E0DD]/50 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F6F5F4]/50 border-b border-[#E4E0DD]">
+                <th class="px-6 py-4 text-sm font-medium text-[#685E55] font-roboto">ID Pengajuan</th>
+                <th class="px-6 py-4 text-sm font-medium text-[#685E55] font-roboto">Jenis & Alasan</th>
+                <th class="px-6 py-4 text-sm font-medium text-[#685E55] font-roboto">Waktu Pelaksanaan</th>
+                <th class="px-6 py-4 text-sm font-medium text-[#685E55] font-roboto">Status</th>
+                <th class="px-6 py-4 text-sm font-medium text-[#685E55] font-roboto text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E4E0DD]">
+              <!-- Row 1 -->
+              <tr class="table-row-hover">
+                <td class="px-6 py-5 text-[12px] font-medium font-roboto">LV-001</td>
+                <td class="px-6 py-5">
+                  <p class="text-sm font-semibold font-roboto">Cuti Tahunan</p>
+                  <p class="text-[12px] text-[#685E55] font-roboto">Urusan Keluarga</p>
+                </td>
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-2">
+                    <img src="./assets/IMG_21.svg" alt="Calendar" class="w-3 h-3">
+                    <span class="text-sm font-roboto">12 - 14 Okt 2023</span>
+                  </div>
+                </td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-0.5 border border-[#E4E0DD] rounded-full text-[12px] font-medium font-roboto">Disetujui</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-1 hover:bg-gray-100 rounded-lg">
+                    <img src="./assets/IMG_20.svg" alt="More" class="w-4 h-4">
+                  </button>
+                </td>
+              </tr>
+              <!-- Row 2 -->
+              <tr class="table-row-hover bg-[#F6F5F4]/10">
+                <td class="px-6 py-5 text-[12px] font-medium font-roboto">LV-002</td>
+                <td class="px-6 py-5">
+                  <p class="text-sm font-semibold font-roboto">Izin Sakit</p>
+                  <p class="text-[12px] text-[#685E55] font-roboto">Demam Tinggi</p>
+                </td>
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-2">
+                    <img src="./assets/IMG_21.svg" alt="Calendar" class="w-3 h-3">
+                    <span class="text-sm font-roboto">20 Okt 2023</span>
+                  </div>
+                </td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-0.5 border border-[#E4E0DD] rounded-full text-[12px] font-medium font-roboto">Menunggu</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <div class="flex justify-end gap-3">
+                    <button class="text-[12px] font-medium text-[#18A576] hover:underline">Ubah</button>
+                    <button class="text-[12px] font-medium text-[#DD3C3C] hover:underline">Batal</button>
+                  </div>
+                </td>
+              </tr>
+              <!-- Row 3 -->
+              <tr class="table-row-hover">
+                <td class="px-6 py-5 text-[12px] font-medium font-roboto">LV-003</td>
+                <td class="px-6 py-5">
+                  <p class="text-sm font-semibold font-roboto">Izin Keluar</p>
+                  <p class="text-[12px] text-[#685E55] font-roboto">Keperluan Bank</p>
+                </td>
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-2">
+                    <img src="./assets/IMG_21.svg" alt="Calendar" class="w-3 h-3">
+                    <span class="text-sm font-roboto">22 Okt 2023</span>
+                  </div>
+                </td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-0.5 bg-[#DD3C3C]/10 border border-[#E4E0DD] rounded-full text-[12px] font-medium font-roboto text-[#DD3C3C]">Ditolak</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-1 hover:bg-gray-100 rounded-lg">
+                    <img src="./assets/IMG_20.svg" alt="More" class="w-4 h-4">
+                  </button>
+                </td>
+              </tr>
+              <!-- Row 4 -->
+              <tr class="table-row-hover bg-[#F6F5F4]/10">
+                <td class="px-6 py-5 text-[12px] font-medium font-roboto">LV-004</td>
+                <td class="px-6 py-5">
+                  <p class="text-sm font-semibold font-roboto">Cuti Umroh</p>
+                  <p class="text-[12px] text-[#685E55] font-roboto">Ibadah Umroh</p>
+                </td>
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-2">
+                    <img src="./assets/IMG_21.svg" alt="Calendar" class="w-3 h-3">
+                    <span class="text-sm font-roboto">01 - 15 Nov 2023</span>
+                  </div>
+                </td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-0.5 border border-[#E4E0DD] rounded-full text-[12px] font-medium font-roboto">Disetujui</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <button class="p-1 hover:bg-gray-100 rounded-lg">
+                    <img src="./assets/IMG_20.svg" alt="More" class="w-4 h-4">
+                  </button>
+                </td>
+              </tr>
+              <!-- Row 5 -->
+              <tr class="table-row-hover">
+                <td class="px-6 py-5 text-[12px] font-medium font-roboto">LV-005</td>
+                <td class="px-6 py-5">
+                  <p class="text-sm font-semibold font-roboto">Izin Mendadak</p>
+                  <p class="text-[12px] text-[#685E55] font-roboto">Ban Bocor</p>
+                </td>
+                <td class="px-6 py-5">
+                  <div class="flex items-center gap-2">
+                    <img src="./assets/IMG_21.svg" alt="Calendar" class="w-3 h-3">
+                    <span class="text-sm font-roboto">25 Okt 2023</span>
+                  </div>
+                </td>
+                <td class="px-6 py-5">
+                  <span class="px-3 py-0.5 border border-[#E4E0DD] rounded-full text-[12px] font-medium font-roboto">Menunggu</span>
+                </td>
+                <td class="px-6 py-5 text-right">
+                  <div class="flex justify-end gap-3">
+                    <button class="text-[12px] font-medium text-[#18A576] hover:underline">Ubah</button>
+                    <button class="text-[12px] font-medium text-[#DD3C3C] hover:underline">Batal</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Pagination -->
+        <div class="p-4 border-t border-[#E4E0DD] flex items-center justify-between">
+          <p class="text-[12px] text-[#685E55] font-roboto">Menampilkan 5 pengajuan terakhir</p>
+          <div class="flex gap-2">
+            <button class="px-3 py-1.5 border border-[#E4E0DD] rounded-lg text-[12px] font-medium text-[#685E55] opacity-50 cursor-not-allowed bg-[#FBFAF9]">Sebelumnya</button>
+            <button class="px-3 py-1.5 border border-[#E4E0DD] rounded-lg text-[12px] font-medium text-[#685E55] hover:bg-gray-50 bg-[#FBFAF9]">Berikutnya</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Box -->
+      <div class="mt-10 p-6 bg-[#FFFAF0] border border-[#FAB938]/20 rounded-2xl flex gap-4">
+        <div class="w-12 h-12 bg-[#FAB938]/20 rounded-full flex items-center justify-center shrink-0">
+          <img src="./assets/IMG_22.svg" alt="Info" class="w-6 h-6">
+        </div>
+        <div>
+          <h3 class="text-base font-bold font-inter text-[#a57d04] mb-1">Panduan Pengajuan Cuti</h3>
+          <p class="text-sm text-[#4B3202] font-roboto leading-relaxed opacity-90">
+            Pengajuan cuti tahunan wajib dilakukan minimal 3 hari kerja sebelum tanggal pelaksanaan. Untuk izin sakit lebih dari 2 hari, harap melampirkan surat keterangan dokter yang sah melalui tab lampiran di formulir pengajuan.
+          </p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="h-16 border-t border-[#E4E0DD] bg-[#FBFAF9] flex items-center justify-center px-4">
+      <p class="text-[12px] text-[#685E55] font-roboto text-center">
+        © 2026 PPTQ Nurul Iman - Sistem Informasi Sumber Daya Manusia
+      </p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

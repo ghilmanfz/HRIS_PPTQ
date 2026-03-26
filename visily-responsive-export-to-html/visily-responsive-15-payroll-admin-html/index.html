@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIM SDM Nurul Iman - Admin Payroll</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.2/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" type="text/css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-smoothing: grayscale;
+      color: #171a1f;
+      background-color: #ffffff;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      color: #171a1f;
+      letter-spacing: -0.02em;
+    }
+    .font-roboto {
+      font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+    }
+    .sidebar-active-link {
+      background-color: rgba(34, 195, 142, 0.1);
+      color: #22C38E;
+      border-radius: 6px;
+    }
+    .card-shadow-sm {
+      box-shadow: 0px 1px 2.5px 0px rgba(23, 26, 31, 0.07), 0px 0px 2px 0px rgba(23, 26, 31, 0.08);
+    }
+    .text-balance {
+      text-wrap: balance;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom scrollbar for sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #dee1e6;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-[#fafafb]">
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#fafafb] border-r border-[#dee1e6] flex flex-col fixed h-full z-50 lg:relative lg:translate-x-0 -translate-x-full transition-transform duration-300" id="sidebar">
+      <div class="p-6 flex items-center gap-3">
+        <div class="w-7 h-8 bg-[#22C38E] rounded-md flex items-center justify-center">
+          <img src="./assets/IMG_1.svg" alt="Logo" class="w-[22px] h-[22px]">
+        </div>
+        <span class="text-[#22C38E] font-bold text-lg leading-tight">SIM SDM Nurul Iman</span>
+      </div>
+
+      <nav class="flex-1 px-4 py-2 space-y-1 sidebar-scroll overflow-y-auto">
+        <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium font-roboto text-sm hover:bg-gray-100 rounded-md transition-colors">
+          <img src="./assets/IMG_2.svg" alt="Dashboard" class="w-5 h-5 opacity-70">
+          Dashboard
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium font-roboto text-sm hover:bg-gray-100 rounded-md transition-colors">
+          <img src="./assets/IMG_3.svg" alt="Data Pegawai" class="w-5 h-5 opacity-70">
+          Data Pegawai
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium font-roboto text-sm hover:bg-gray-100 rounded-md transition-colors">
+          <img src="./assets/IMG_4.svg" alt="Jadwal & Tugas" class="w-5 h-5 opacity-70">
+          Jadwal & Tugas
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium font-roboto text-sm hover:bg-gray-100 rounded-md transition-colors">
+          <img src="./assets/IMG_5.svg" alt="Kehadiran" class="w-5 h-5 opacity-70">
+          Kehadiran
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 sidebar-active-link font-medium font-roboto text-sm">
+          <img src="./assets/IMG_6.svg" alt="Payroll Admin" class="w-5 h-5">
+          Payroll Admin
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium font-roboto text-sm hover:bg-gray-100 rounded-md transition-colors">
+          <img src="./assets/IMG_7.svg" alt="Laporan" class="w-5 h-5 opacity-70">
+          Laporan
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2 text-[#565d6d] font-medium font-roboto text-sm hover:bg-gray-100 rounded-md transition-colors">
+          <img src="./assets/IMG_8.svg" alt="Pengaturan" class="w-5 h-5 opacity-70">
+          Pengaturan
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-[#dee1e6]">
+        <button class="flex items-center gap-3 px-4 py-2 w-full text-[#D92626] font-medium font-roboto text-sm hover:bg-red-50 rounded-md transition-colors">
+          <img src="./assets/IMG_9.svg" alt="Keluar" class="w-5 h-5">
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Header -->
+      <header class="h-16 bg-white/60 backdrop-blur-md border-b border-[#dee1e6] flex items-center justify-between px-8 sticky top-0 z-40">
+        <h2 class="text-lg font-semibold">Sistem Informasi SDM</h2>
+        
+        <div class="flex items-center gap-6">
+          <div class="relative">
+            <img src="./assets/IMG_11.svg" alt="Notifications" class="w-5 h-5 cursor-pointer">
+            <div class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[#D92626] rounded-full border border-white"></div>
+          </div>
+          
+          <div class="flex items-center gap-3 pl-6 border-l border-[#dee1e6]">
+            <div class="text-right hidden sm:block">
+              <p class="text-sm font-medium font-roboto leading-none">Ustadz Ahmad</p>
+              <p class="text-xs text-[#565d6d] font-roboto mt-1">HR Administrator</p>
+            </div>
+            <div class="w-9 h-9 rounded-full overflow-hidden border border-[#dee1e6]">
+              <img src="./assets/IMG_10.webp" alt="User Avatar" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-8 lg:p-12 overflow-x-hidden">
+        <!-- Page Title & Actions -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 class="text-3xl font-bold tracking-tight">Admin Payroll</h1>
+            <p class="text-[#565d6d] font-roboto mt-1">Kelola periode penggajian, tunjangan, dan honor pengajar.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="flex items-center gap-2 px-4 py-2 bg-white border border-[#dee1e6] rounded-md text-sm font-medium font-roboto hover:bg-gray-50 transition-colors">
+              <img src="./assets/IMG_12.svg" alt="Settings" class="w-4 h-4">
+              Atur Rate Jam
+            </button>
+            <button class="flex items-center gap-2 px-4 py-2 bg-[#22C38E] text-white rounded-md text-sm font-medium font-roboto shadow-sm hover:bg-[#1eb080] transition-colors">
+              <img src="./assets/IMG_13.svg" alt="Add" class="w-4 h-4">
+              Tambah Transaksi
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          <!-- Card 1 -->
+          <div class="bg-white rounded-xl card-shadow-sm border-l-4 border-[#22C38E] p-6 relative overflow-hidden">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-sm font-medium font-roboto text-[#171a1f]">Total Beban Gaji (Oktober)</span>
+              <img src="./assets/IMG_6.svg" alt="Wallet" class="w-4 h-4 text-[#22C38E]">
+            </div>
+            <div class="text-2xl font-bold text-[#22C38E] tabular-nums">Rp 22.650.000</div>
+            <div class="text-xs text-[#565d6d] font-roboto mt-2">+12% dari bulan lalu</div>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-white rounded-xl card-shadow-sm border-l-4 border-[#3CDD71] p-6 relative overflow-hidden">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-sm font-medium font-roboto text-[#171a1f]">Gaji Pegawai Tetap</span>
+              <img src="./assets/IMG_3.svg" alt="Users" class="w-4 h-4 text-[#3CDD71]">
+            </div>
+            <div class="text-2xl font-bold text-[#3CDD71] tabular-nums">Rp 18.050.000</div>
+            <div class="text-xs text-[#565d6d] font-roboto mt-2">3 Pegawai Aktif</div>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-white rounded-xl card-shadow-sm border-l-4 border-[#dee1e6] p-6 relative overflow-hidden">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-sm font-medium font-roboto text-[#171a1f]">Honor Jam Mengajar</span>
+              <img src="./assets/IMG_14.svg" alt="Clock" class="w-4 h-4 text-[#171a1f]">
+            </div>
+            <div class="text-2xl font-bold text-[#171a1f] tabular-nums">Rp 4.600.000</div>
+            <div class="text-xs text-[#565d6d] font-roboto mt-2">2 Ustadz/Ustadzah</div>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="bg-white rounded-xl card-shadow-sm border border-[#dee1e6] overflow-hidden mb-10">
+          <!-- Table Header -->
+          <div class="p-6 border-b border-[#dee1e6] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-2xl font-semibold tracking-tight">Daftar Gaji Pegawai</h3>
+              <p class="text-sm text-[#565d6d] font-roboto mt-1">Periode: Oktober 2023 (Aktif)</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="relative flex-1 lg:w-64">
+                <img src="./assets/IMG_15.svg" alt="Search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 opacity-50">
+                <input type="text" placeholder="Cari nama atau jabatan..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#dee1e6] rounded-md text-sm font-roboto focus:outline-none focus:ring-1 focus:ring-[#22C38E]">
+              </div>
+              <button class="p-2 border border-[#dee1e6] rounded-md hover:bg-gray-50 transition-colors">
+                <img src="./assets/IMG_16.svg" alt="Filter" class="w-4 h-4">
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="px-6 py-4 bg-[#f3f4f6]/20 border-b border-[#dee1e6]">
+            <div class="inline-flex p-1 bg-white border border-[#dee1e6] rounded-lg">
+              <button class="px-4 py-1.5 text-sm font-medium font-roboto bg-white rounded-md shadow-sm border border-[#dee1e6]/50">Semua Pegawai</button>
+              <button class="px-4 py-1.5 text-sm font-medium font-roboto text-[#565d6d] hover:text-[#171a1f]">Pegawai Tetap</button>
+              <button class="px-4 py-1.5 text-sm font-medium font-roboto text-[#565d6d] hover:text-[#171a1f]">Berdasarkan Jam</button>
+            </div>
+          </div>
+
+          <!-- Table Content -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#f3f4f6]/50 border-b border-[#dee1e6]">
+                  <th class="px-6 py-3 text-sm font-medium text-[#565d6d] font-roboto">Pegawai</th>
+                  <th class="px-6 py-3 text-sm font-medium text-[#565d6d] font-roboto">Tipe</th>
+                  <th class="px-6 py-3 text-sm font-medium text-[#565d6d] font-roboto">Detail Basis</th>
+                  <th class="px-6 py-3 text-sm font-medium text-[#565d6d] font-roboto">Tunjangan</th>
+                  <th class="px-6 py-3 text-sm font-medium text-[#565d6d] font-roboto">Potongan</th>
+                  <th class="px-6 py-3 text-sm font-medium text-[#565d6d] font-roboto text-right">Total Diterima</th>
+                  <th class="px-6 py-3 text-sm font-medium text-[#565d6d] font-roboto text-center">Status</th>
+                  <th class="px-6 py-3"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#dee1e6]">
+                <!-- Row 1 -->
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full overflow-hidden bg-[#e8e6f8]">
+                        <img src="./assets/IMG_17.webp" alt="Ahmad Fauzi" class="w-full h-full object-cover">
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold font-roboto">Ustadz Ahmad Fauzi</p>
+                        <p class="text-xs text-[#565d6d] font-roboto">Pengajar Tahfidz Utama</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-3 py-0.5 text-[12px] font-medium font-roboto text-[#22C38E] bg-[#22C38E]/10 border border-[#22C38E]/20 rounded-full">Tetap</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium font-roboto">Gaji Pokok</p>
+                    <p class="text-xs text-[#565d6d] font-roboto">Rp 4.500.000</p>
+                  </td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#171a1f]">+Rp 750.000</td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#D92626]">-Rp 150.000</td>
+                  <td class="px-6 py-4 text-sm font-bold font-roboto text-right tabular-nums">Rp 5.100.000</td>
+                  <td class="px-6 py-4 text-center">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 border border-[#dee1e6] rounded-full">
+                      <img src="./assets/IMG_19.svg" alt="Check" class="w-3 h-3">
+                      <span class="text-[12px] font-semibold font-roboto">Berhasil</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="p-1 hover:bg-gray-100 rounded-md">
+                      <img src="./assets/IMG_18.svg" alt="More" class="w-4 h-4 opacity-70">
+                    </button>
+                  </td>
+                </tr>
+                <!-- Row 2 -->
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full overflow-hidden bg-[#f0e3fc]">
+                        <img src="./assets/IMG_20.webp" alt="Siti Aminah" class="w-full h-full object-cover">
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold font-roboto">Ustadzah Siti Aminah</p>
+                        <p class="text-xs text-[#565d6d] font-roboto">Pengajar Tajwid</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-3 py-0.5 text-[12px] font-medium font-roboto text-[#171a1f] border border-[#dee1e6] rounded-full">Jam Mengajar</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium font-roboto">48 Jam Mengajar</p>
+                    <p class="text-xs text-[#565d6d] font-roboto">@ Rp 50.000</p>
+                  </td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#171a1f]">+Rp 300.000</td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#D92626]">-Rp 50.000</td>
+                  <td class="px-6 py-4 text-sm font-bold font-roboto text-right tabular-nums">Rp 2.650.000</td>
+                  <td class="px-6 py-4 text-center">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 border border-[#dee1e6] rounded-full">
+                      <img src="./assets/IMG_19.svg" alt="Check" class="w-3 h-3">
+                      <span class="text-[12px] font-semibold font-roboto">Berhasil</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="p-1 hover:bg-gray-100 rounded-md">
+                      <img src="./assets/IMG_18.svg" alt="More" class="w-4 h-4 opacity-70">
+                    </button>
+                  </td>
+                </tr>
+                <!-- Row 3 -->
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full overflow-hidden bg-[#e7ebf7]">
+                        <img src="./assets/IMG_21.webp" alt="Lukman Hakim" class="w-full h-full object-cover">
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold font-roboto">Ustadz Lukman Hakim</p>
+                        <p class="text-xs text-[#565d6d] font-roboto">Staf Administrasi</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-3 py-0.5 text-[12px] font-medium font-roboto text-[#22C38E] bg-[#22C38E]/10 border border-[#22C38E]/20 rounded-full">Tetap</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium font-roboto">Gaji Pokok</p>
+                    <p class="text-xs text-[#565d6d] font-roboto">Rp 3.800.000</p>
+                  </td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#171a1f]">+Rp 500.000</td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#D92626]">-Rp 100.000</td>
+                  <td class="px-6 py-4 text-sm font-bold font-roboto text-right tabular-nums">Rp 4.200.000</td>
+                  <td class="px-6 py-4 text-center">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 border border-[#dee1e6] rounded-full">
+                      <img src="./assets/IMG_14.svg" alt="Pending" class="w-3 h-3">
+                      <span class="text-[12px] font-semibold font-roboto">Pending</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="p-1 hover:bg-gray-100 rounded-md">
+                      <img src="./assets/IMG_18.svg" alt="More" class="w-4 h-4 opacity-70">
+                    </button>
+                  </td>
+                </tr>
+                <!-- Row 4 -->
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full overflow-hidden bg-[#fae3f2]">
+                        <img src="./assets/IMG_22.webp" alt="Maryam" class="w-full h-full object-cover">
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold font-roboto">Ustadzah Maryam</p>
+                        <p class="text-xs text-[#565d6d] font-roboto">Pengajar Bahasa Arab</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-3 py-0.5 text-[12px] font-medium font-roboto text-[#171a1f] border border-[#dee1e6] rounded-full">Jam Mengajar</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium font-roboto">35 Jam Mengajar</p>
+                    <p class="text-xs text-[#565d6d] font-roboto">@ Rp 50.000</p>
+                  </td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#171a1f]">+Rp 200.000</td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#D92626]">-Rp 0</td>
+                  <td class="px-6 py-4 text-sm font-bold font-roboto text-right tabular-nums">Rp 1.950.000</td>
+                  <td class="px-6 py-4 text-center">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 border border-[#dee1e6] rounded-full">
+                      <img src="./assets/IMG_14.svg" alt="Pending" class="w-3 h-3">
+                      <span class="text-[12px] font-semibold font-roboto">Pending</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="p-1 hover:bg-gray-100 rounded-md">
+                      <img src="./assets/IMG_18.svg" alt="More" class="w-4 h-4 opacity-70">
+                    </button>
+                  </td>
+                </tr>
+                <!-- Row 5 -->
+                <tr class="hover:bg-gray-50 transition-colors">
+                  <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full overflow-hidden bg-[#fae7fb]">
+                        <img src="./assets/IMG_23.webp" alt="Sulaiman" class="w-full h-full object-cover">
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold font-roboto">H. Sulaiman</p>
+                        <p class="text-xs text-[#565d6d] font-roboto">Kepala Pondok</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-3 py-0.5 text-[12px] font-medium font-roboto text-[#22C38E] bg-[#22C38E]/10 border border-[#22C38E]/20 rounded-full">Tetap</span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <p class="text-sm font-medium font-roboto">Gaji Pokok</p>
+                    <p class="text-xs text-[#565d6d] font-roboto">Rp 7.000.000</p>
+                  </td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#171a1f]">+Rp 2.000.000</td>
+                  <td class="px-6 py-4 text-sm font-medium font-roboto text-[#D92626]">-Rp 250.000</td>
+                  <td class="px-6 py-4 text-sm font-bold font-roboto text-right tabular-nums">Rp 8.750.000</td>
+                  <td class="px-6 py-4 text-center">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-0.5 border border-[#dee1e6] rounded-full">
+                      <img src="./assets/IMG_19.svg" alt="Check" class="w-3 h-3">
+                      <span class="text-[12px] font-semibold font-roboto">Berhasil</span>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <button class="p-1 hover:bg-gray-100 rounded-md">
+                      <img src="./assets/IMG_18.svg" alt="More" class="w-4 h-4 opacity-70">
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer -->
+          <div class="p-6 bg-[#f3f4f6]/10 border-t border-[#dee1e6] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <p class="text-sm text-[#565d6d] font-roboto">
+              Menampilkan <span class="font-bold">5</span> dari <span class="font-bold">5</span> pegawai
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="flex items-center gap-2 px-4 py-2 bg-white border border-[#dee1e6] rounded-md text-sm font-medium font-roboto hover:bg-gray-50 transition-colors">
+                <img src="./assets/IMG_24.svg" alt="CSV" class="w-4 h-4">
+                Ekspor CSV
+              </button>
+              <button class="flex items-center gap-2 px-4 py-2 bg-white border border-[#dee1e6] rounded-md text-sm font-medium font-roboto hover:bg-gray-50 transition-colors">
+                <img src="./assets/IMG_25.svg" alt="PDF" class="w-4 h-4">
+                Ekspor PDF
+              </button>
+              <button class="px-6 py-2 bg-[#3CDD71] text-white rounded-md text-sm font-medium font-roboto shadow-sm hover:bg-[#34c464] transition-colors">
+                Proses Pembayaran Massal
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info & Alert Boxes -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Info Box -->
+          <div class="bg-[#EEFCF7] rounded-xl p-6 card-shadow-sm border border-[#22C38E]/10">
+            <div class="flex items-center gap-3 mb-3">
+              <img src="./assets/IMG_19.svg" alt="Info" class="w-5 h-5 text-[#22C38E]">
+              <h4 class="text-lg font-semibold text-[#22C38E] tracking-tight">Informasi Sistem</h4>
+            </div>
+            <p class="text-sm text-[#19191F] font-roboto leading-relaxed">
+              Sistem otomatis akan melakukan sinkronisasi dengan data absensi pada tanggal 25 setiap bulannya. Pastikan ustadz jam mengajar telah melakukan validasi jurnal mengajar.
+            </p>
+          </div>
+          <!-- Alert Box -->
+          <div class="bg-[#F2FDF5] rounded-xl p-6 card-shadow-sm border border-[#3CDD71]/10">
+            <div class="flex items-center gap-3 mb-3">
+              <img src="./assets/IMG_26.svg" alt="Alert" class="w-5 h-5 text-[#3CDD71]">
+              <h4 class="text-lg font-semibold text-[#3CDD71] tracking-tight">Peringatan Payroll</h4>
+            </div>
+            <p class="text-sm text-[#19191F] font-roboto leading-relaxed">
+              Terdapat <span class="font-bold">2 pegawai</span> dengan status 'Pending'. Harap segera lakukan validasi dan proses pembayaran sebelum penutupan periode tanggal 30.
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="h-12 bg-white border-t border-[#dee1e6] flex items-center justify-center px-8">
+        <p class="text-[12px] text-[#565d6d] font-roboto">
+          © 2026 PPTQ Nurul Iman - SIM SDM & Payroll. All rights reserved.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Toggle Script -->
+  <script>
+    // Simple toggle for mobile sidebar (if needed)
+    // In a real app, you'd add a hamburger button in the header
+  </script>
+</body>
+</html>
