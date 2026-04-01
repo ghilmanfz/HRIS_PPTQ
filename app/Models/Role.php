@@ -14,12 +14,14 @@ class Role extends Model
         'slug',
         'description',
         'bypass_approval',
+        'is_teacher',
     ];
 
     protected function casts(): array
     {
         return [
             'bypass_approval' => 'boolean',
+            'is_teacher'      => 'boolean',
         ];
     }
 

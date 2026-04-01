@@ -8,6 +8,7 @@ use App\Models\ClassRoom;
 use App\Models\Employee;
 use App\Models\EmployeeDocument;
 use App\Models\Leave;
+use App\Models\PayrollSetting;
 use App\Models\Role;
 use App\Models\ScheduleSession;
 use App\Models\Subject;
@@ -20,6 +21,22 @@ class DummyDataSeeder extends Seeder
 {
     public function run(): void
     {
+        // ===== PAYROLL SETTINGS =====
+        $payrollSettings = [
+            ['key' => 'hourly_rate',        'value' => '50000',  'label' => 'Rate Per Jam Honorer',      'type' => 'number',  'description' => 'Honor mengajar per jam untuk pengajar honorer (Rp)'],
+            ['key' => 'transport_allowance', 'value' => '300000', 'label' => 'Tunjangan Transport',       'type' => 'number',  'description' => 'Tunjangan transport bulanan untuk semua pegawai aktif (Rp)'],
+            ['key' => 'meal_allowance',      'value' => '200000', 'label' => 'Tunjangan Makan',           'type' => 'number',  'description' => 'Tunjangan makan bulanan untuk semua pegawai aktif (Rp)'],
+            ['key' => 'infaq_fixed',         'value' => '150000', 'label' => 'Infaq Pondok (Wajib)',      'type' => 'number',  'description' => 'Potongan infaq pondok wajib per bulan (Rp)'],
+            ['key' => 'bpjs_health',         'value' => '50000',  'label' => 'BPJS Kesehatan',           'type' => 'number',  'description' => 'Potongan iuran BPJS Kesehatan per bulan (Rp)'],
+            ['key' => 'bpjs_employment',     'value' => '25000',  'label' => 'BPJS Ketenagakerjaan',     'type' => 'number',  'description' => 'Potongan iuran BPJS Ketenagakerjaan per bulan (Rp)'],
+            ['key' => 'koperasi',            'value' => '50000',  'label' => 'Iuran Koperasi',           'type' => 'number',  'description' => 'Potongan iuran koperasi per bulan (Rp, 0 jika tidak ikut)'],
+            ['key' => 'payroll_day',         'value' => '25',     'label' => 'Tanggal Gajian',           'type' => 'number',  'description' => 'Tanggal pembayaran gaji setiap bulan (1-31)'],
+            ['key' => 'period_start_day',    'value' => '26',     'label' => 'Awal Periode Penggajian',  'type' => 'number',  'description' => 'Tanggal mulai periode penghitungan gaji (misal: 26 = tanggal 26 bulan lalu s/d 25 bulan ini)'],
+        ];
+        foreach ($payrollSettings as $setting) {
+            PayrollSetting::create($setting);
+        }
+
         // ===== ADMIN USER =====
         $adminUser = User::create([
             'name' => 'Prof. Ahmad Fizi',
@@ -77,6 +94,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengajar'],
                 'phone' => '0812-3456-7890',
+                'employment_type' => 'tetap',
+                'monthly_salary' => 4500000,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Ustadzah Siti Aminah, S.Ag',
@@ -92,6 +113,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengajar'],
                 'phone' => '0857-1122-3344',
+                'employment_type' => 'honorer',
+                'monthly_salary' => null,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Budi Santoso',
@@ -107,6 +132,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['staf-hrd'],
                 'phone' => '0813-9988-7766',
+                'employment_type' => 'tetap',
+                'monthly_salary' => 3500000,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Lukman Hakim, Lc',
@@ -122,6 +151,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'cuti',
                 'roles' => ['pengajar'],
                 'phone' => '0819-5544-3322',
+                'employment_type' => 'honorer',
+                'monthly_salary' => null,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Zahra Humaira, S.Pd',
@@ -137,6 +170,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengajar'],
                 'phone' => '0852-6677-8899',
+                'employment_type' => 'honorer',
+                'monthly_salary' => null,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Ustadz Yusuf Mansur',
@@ -152,6 +189,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengajar'],
                 'phone' => '0821-3344-5566',
+                'employment_type' => 'honorer',
+                'monthly_salary' => null,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Ustadzah Laila Sari',
@@ -167,6 +208,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengajar'],
                 'phone' => '0856-7788-9900',
+                'employment_type' => 'honorer',
+                'monthly_salary' => null,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Ustadz Ridwan Kamil',
@@ -182,6 +227,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengajar'],
                 'phone' => '0812-8877-6655',
+                'employment_type' => 'honorer',
+                'monthly_salary' => null,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Ustadzah Fatimah',
@@ -197,6 +246,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengajar'],
                 'phone' => '0878-1234-5678',
+                'employment_type' => 'honorer',
+                'monthly_salary' => null,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Ustadz Abdul Karim, S.Pd.I',
@@ -212,6 +265,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['pengurus-akademik'],
                 'phone' => '0815-4455-6677',
+                'employment_type' => 'tetap',
+                'monthly_salary' => 4000000,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
             [
                 'name' => 'Hasan Basri, S.E.',
@@ -227,6 +284,10 @@ class DummyDataSeeder extends Seeder
                 'status' => 'aktif',
                 'roles' => ['bendahara-pondok'],
                 'phone' => '0816-5566-7788',
+                'employment_type' => 'tetap',
+                'monthly_salary' => 3800000,
+                'hourly_rate' => null,
+                'daily_rate' => null,
             ],
         ];
 
@@ -256,6 +317,10 @@ class DummyDataSeeder extends Seeder
                 'unit_kerja' => $data['unit_kerja'],
                 'join_date' => $data['join_date'],
                 'status' => $data['status'],
+                'employment_type' => $data['employment_type'],
+                'monthly_salary' => $data['monthly_salary'],
+                'hourly_rate' => $data['hourly_rate'],
+                'daily_rate' => $data['daily_rate'],
                 'leave_balance' => rand(5, 12),
                 'address' => 'Jl. Pesantren No. ' . rand(1, 50) . ', Kel. Sukamaju, Bogor',
                 'education_level' => collect(['S1', 'S2', 'Lc'])->random(),
@@ -275,6 +340,10 @@ class DummyDataSeeder extends Seeder
             'unit_kerja' => 'Administrasi',
             'join_date' => '2010-01-01',
             'status' => 'aktif',
+            'employment_type' => 'tetap',
+            'monthly_salary' => 6000000,
+            'hourly_rate' => null,
+            'daily_rate' => null,
             'leave_balance' => 12,
         ]);
 

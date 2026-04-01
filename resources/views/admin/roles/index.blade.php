@@ -352,20 +352,37 @@
                     {{-- Additional settings --}}
                     <div class="bg-white rounded-xl border border-[#E3E1DD] px-6 py-5">
                         <h4 class="text-xs font-bold text-[#645F54] uppercase tracking-wider mb-4">Pengaturan Tambahan</h4>
-                        <div class="flex items-center justify-between p-4 border border-[#E3E1DD] rounded-xl bg-[#FAFAF9]">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 bg-orange-50 rounded-lg flex items-center justify-center">
-                                    <iconify-icon icon="lucide:shield-alert" class="text-orange-400" width="16"></iconify-icon>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 border border-[#E3E1DD] rounded-xl bg-[#FAFAF9]">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 bg-orange-50 rounded-lg flex items-center justify-center">
+                                        <iconify-icon icon="lucide:shield-alert" class="text-orange-400" width="16"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-[#25221E]">Bypass Approval</p>
+                                        <p class="text-xs text-[#645F54]">Izinkan peran ini menyetujui cuti sendiri.</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p class="text-sm font-semibold text-[#25221E]">Bypass Approval</p>
-                                    <p class="text-xs text-[#645F54]">Izinkan peran ini menyetujui cuti sendiri.</p>
-                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="bypass_approval" class="sr-only peer" {{ $role->bypass_approval ? 'checked' : '' }}>
+                                    <div class="w-10 h-6 bg-[#DCE0E5] rounded-full peer peer-checked:bg-[#1FAD66] peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                                </label>
                             </div>
-                            <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" name="bypass_approval" class="sr-only peer" {{ $role->bypass_approval ? 'checked' : '' }}>
-                                <div class="w-10 h-6 bg-[#DCE0E5] rounded-full peer peer-checked:bg-[#1FAD66] peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
-                            </label>
+                            <div class="flex items-center justify-between p-4 border border-[#E3E1DD] rounded-xl bg-[#FAFAF9]">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center">
+                                        <iconify-icon icon="lucide:graduation-cap" class="text-blue-500" width="16"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-[#25221E]">Pegawai Pengajar</p>
+                                        <p class="text-xs text-[#645F54]">Role ini diidentifikasi sebagai pengajar — dapat menjadi pengganti di Tukar Jam.</p>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="is_teacher" class="sr-only peer" {{ $role->is_teacher ? 'checked' : '' }}>
+                                    <div class="w-10 h-6 bg-[#DCE0E5] rounded-full peer peer-checked:bg-blue-500 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -486,20 +503,40 @@
                     {{-- Additional settings --}}
                     <div class="bg-white rounded-xl border border-[#E3E1DD] px-6 py-5">
                         <h4 class="text-xs font-bold text-[#645F54] uppercase tracking-wider mb-4">Pengaturan Tambahan</h4>
-                        <div class="flex items-center justify-between p-4 border border-[#E3E1DD] rounded-xl bg-[#FAFAF9]">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 bg-orange-50 rounded-lg flex items-center justify-center">
-                                    <iconify-icon icon="lucide:shield-alert" class="text-orange-400" width="16"></iconify-icon>
+                    {{-- Additional settings (create mode) --}}
+                    <div class="bg-white rounded-xl border border-[#E3E1DD] px-6 py-5">
+                        <h4 class="text-xs font-bold text-[#645F54] uppercase tracking-wider mb-4">Pengaturan Tambahan</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 border border-[#E3E1DD] rounded-xl bg-[#FAFAF9]">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 bg-orange-50 rounded-lg flex items-center justify-center">
+                                        <iconify-icon icon="lucide:shield-alert" class="text-orange-400" width="16"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-[#25221E]">Bypass Approval</p>
+                                        <p class="text-xs text-[#645F54]">Izinkan peran ini menyetujui cuti sendiri.</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <p class="text-sm font-semibold text-[#25221E]">Bypass Approval</p>
-                                    <p class="text-xs text-[#645F54]">Izinkan peran ini menyetujui cuti sendiri.</p>
-                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="bypass_approval" class="sr-only peer">
+                                    <div class="w-10 h-6 bg-[#DCE0E5] rounded-full peer peer-checked:bg-[#1FAD66] peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                                </label>
                             </div>
-                            <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" name="bypass_approval" class="sr-only peer">
-                                <div class="w-10 h-6 bg-[#DCE0E5] rounded-full peer peer-checked:bg-[#1FAD66] peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
-                            </label>
+                            <div class="flex items-center justify-between p-4 border border-[#E3E1DD] rounded-xl bg-[#FAFAF9]">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center">
+                                        <iconify-icon icon="lucide:graduation-cap" class="text-blue-500" width="16"></iconify-icon>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-[#25221E]">Pegawai Pengajar</p>
+                                        <p class="text-xs text-[#645F54]">Role ini diidentifikasi sebagai pengajar — dapat menjadi pengganti di Tukar Jam.</p>
+                                    </div>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="is_teacher" class="sr-only peer">
+                                    <div class="w-10 h-6 bg-[#DCE0E5] rounded-full peer peer-checked:bg-blue-500 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </form>

@@ -32,10 +32,11 @@ class RoleController extends Controller
         ]);
 
         $role = Role::create([
-            'name' => $validated['name'],
-            'slug' => Str::slug($validated['name']),
-            'description' => $validated['description'] ?? '',
+            'name'            => $validated['name'],
+            'slug'            => Str::slug($validated['name']),
+            'description'     => $validated['description'] ?? '',
             'bypass_approval' => $request->boolean('bypass_approval'),
+            'is_teacher'      => $request->boolean('is_teacher'),
         ]);
 
         if (!empty($validated['permissions'])) {
@@ -64,10 +65,11 @@ class RoleController extends Controller
         ]);
 
         $role->update([
-            'name' => $validated['name'],
-            'slug' => Str::slug($validated['name']),
-            'description' => $validated['description'] ?? '',
+            'name'            => $validated['name'],
+            'slug'            => Str::slug($validated['name']),
+            'description'     => $validated['description'] ?? '',
             'bypass_approval' => $request->boolean('bypass_approval'),
+            'is_teacher'      => $request->boolean('is_teacher'),
         ]);
 
         $role->permissions()->sync($validated['permissions'] ?? []);

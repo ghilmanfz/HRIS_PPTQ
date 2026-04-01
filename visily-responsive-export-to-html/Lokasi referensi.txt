@@ -14,3 +14,9 @@ Halaman Kehadiran dan Cuti (versi employee). Untuk Gambarnya ada di Design_UI_HR
 Halaman Profil Saya. Untuk Gambarnya ada di Design_UI_HRIS_PPTQ/14-profil-saya.jpg. Untuk File html nya ada di C:\laragon\www\hrispptq\visily-responsive-export-to-html\visily-responsive-14-profil-saya-html\index.html
 
 
+Halaman Payroll sisi admin. Untuk Gambarnya ada di C:\laragon\www\HRISPPTQ\Design_UI_HRIS_PPTQ\15-payroll-admin.jpg. Untuk File html nya ada di C:\laragon\www\HRISPPTQ\visily-responsive-export-to-html\visily-responsive-15-payroll-admin-html\index.html
+Halaman Payroll sisi pegawai honorer. Untuk Gambarnya ada di C:\laragon\www\HRISPPTQ\Design_UI_HRIS_PPTQ\16-slip-gaji-untuk-honorer-berdasarkan...ngajar.jpg. Untuk File html nya ada di C:\laragon\www\HRISPPTQ\visily-responsive-export-to-html\visily-responsive-16-slip-gaji-untuk-honorer-berdasarkan...ngajar-html\index.html
+Halaman Payroll sisi pegawai tetap. Untuk Gambarnya ada di C:\laragon\www\HRISPPTQ\Design_UI_HRIS_PPTQ\17-slip-gaji-untuk-status-tetap.jpg. Untuk File html nya ada di C:\laragon\www\HRISPPTQ\visily-responsive-export-to-html\visily-responsive-17-slip-gaji-untuk-status-tetap-html\index.html 
+
+
+

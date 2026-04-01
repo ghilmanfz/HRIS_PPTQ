@@ -11,9 +11,13 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\AttendanceLocationController;
+use App\Http\Controllers\Admin\PayrollController as AdminPayroll;
+use App\Http\Controllers\Admin\SessionSwapController as AdminSwap;
 use App\Http\Controllers\Employee\ScheduleController as EmployeeSchedule;
 use App\Http\Controllers\Employee\AttendanceController as EmployeeAttendance;
 use App\Http\Controllers\Employee\ProfileController;
+use App\Http\Controllers\Employee\PayrollController as EmployeePayroll;
+use App\Http\Controllers\Employee\SessionSwapController as EmployeeSwap;
 
 // Portal / Landing
 Route::get('/', [LoginController::class, 'showLoginForm'])->name('portal');
@@ -130,6 +134,47 @@ Route::middleware(['auth'])->group(function () {
     // ---- Profil (semua user) ----
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
+    // ---- MODUL: Tukar Jam (admin: kelola semua; pengajar: request & lihat sendiri) ----
+    Route::middleware(['module:tukar_jam'])->group(function () {
+        // Admin / Pengurus Akademik
+        Route::get('/session-swaps', [AdminSwap::class, 'index'])
+            ->name('session-swaps.index');
+        Route::post('/session-swaps', [AdminSwap::class, 'store'])
+            ->middleware('module:tukar_jam,create')->name('session-swaps.store');
+        Route::post('/session-swaps/{sessionSwap}/approve', [AdminSwap::class, 'approve'])
+            ->middleware('module:tukar_jam,update')->name('session-swaps.approve');
+        Route::post('/session-swaps/{sessionSwap}/reject', [AdminSwap::class, 'reject'])
+            ->middleware('module:tukar_jam,update')->name('session-swaps.reject');
+
+        // Pengajar: lihat & buat request sendiri
+        Route::get('/my-swaps', [EmployeeSwap::class, 'index'])->name('my-swaps.index');
+        Route::post('/my-swaps', [EmployeeSwap::class, 'store'])
+            ->middleware('module:tukar_jam,create')->name('my-swaps.store');
+        Route::post('/my-swaps/{sessionSwap}/cancel', [EmployeeSwap::class, 'cancel'])
+            ->name('my-swaps.cancel');
+    });
+
+    // ---- MODUL: Payroll (HRD: kelola; Pengajar/Staf: lihat slip sendiri) ----
+    Route::middleware(['module:payroll'])->group(function () {
+        // Admin Payroll
+        Route::get('/payroll', [AdminPayroll::class, 'index'])->name('payroll.index');
+        Route::post('/payroll/periods', [AdminPayroll::class, 'storePeriod'])
+            ->middleware('module:payroll,create')->name('payroll.periods.store');
+        Route::get('/payroll/periods/{period}', [AdminPayroll::class, 'showPeriod'])->name('payroll.periods.show');
+        Route::post('/payroll/periods/{period}/process', [AdminPayroll::class, 'process'])
+            ->middleware('module:payroll,create')->name('payroll.periods.process');
+        Route::post('/payroll/periods/{period}/finalize', [AdminPayroll::class, 'finalize'])
+            ->middleware('module:payroll,update')->name('payroll.periods.finalize');
+        Route::put('/payroll/entries/{entry}', [AdminPayroll::class, 'updateEntry'])
+            ->middleware('module:payroll,update')->name('payroll.entries.update');
+        Route::put('/payroll/settings', [AdminPayroll::class, 'updateSettings'])
+            ->middleware('module:payroll,update')->name('payroll.settings.update');
+
+        // Pegawai: lihat slip gaji sendiri
+        Route::get('/my-payroll', [EmployeePayroll::class, 'index'])->name('my-payroll.index');
+        Route::get('/my-payroll/{entry}', [EmployeePayroll::class, 'show'])->name('my-payroll.show');
+    });
 
     // ---- Backward compat: old /admin/* & /employee/* redirect ke unified ----
     Route::redirect('/admin/dashboard', '/dashboard', 301);

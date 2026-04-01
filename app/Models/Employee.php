@@ -28,14 +28,21 @@ class Employee extends Model
         'status',
         'leave_balance',
         'photo',
+        'employment_type',
+        'monthly_salary',
+        'hourly_rate',
+        'daily_rate',
     ];
 
     protected function casts(): array
     {
         return [
-            'date_of_birth' => 'date',
-            'join_date' => 'date',
-            'end_date' => 'date',
+            'date_of_birth'  => 'date',
+            'join_date'      => 'date',
+            'end_date'       => 'date',
+            'monthly_salary' => 'decimal:2',
+            'hourly_rate'    => 'decimal:2',
+            'daily_rate'     => 'decimal:2',
         ];
     }
 
@@ -62,6 +69,51 @@ class Employee extends Model
     public function documents()
     {
         return $this->hasMany(EmployeeDocument::class);
+    }
+
+    public function payrollEntries()
+    {
+        return $this->hasMany(PayrollEntry::class);
+    }
+
+    public function swapsAsRequester()
+    {
+        return $this->hasMany(SessionSwap::class, 'requester_id');
+    }
+
+    public function swapsAsSubstitute()
+    {
+        return $this->hasMany(SessionSwap::class, 'substitute_id');
+    }
+
+    public function isTeacher(): bool
+    {
+        return in_array($this->role_type, ['ustadz', 'ustadzah']);
+    }
+
+    public function isHonorer(): bool
+    {
+        return $this->employment_type === 'honorer';
+    }
+
+    public function isTetap(): bool
+    {
+        return $this->employment_type === 'tetap';
+    }
+
+    public function isHarian(): bool
+    {
+        return $this->employment_type === 'harian';
+    }
+
+    public function getEmploymentTypeLabelAttribute(): string
+    {
+        return match ($this->employment_type) {
+            'tetap'   => 'Tetap',
+            'honorer' => 'Honorer',
+            'harian'  => 'Harian',
+            default   => $this->employment_type ?? '-',
+        };
     }
 
     public function getYearsOfServiceAttribute(): int
@@ -107,4 +159,5 @@ class Employee extends Model
             default => 'secondary',
         };
     }
+
 }

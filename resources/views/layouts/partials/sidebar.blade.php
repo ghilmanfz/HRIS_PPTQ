@@ -8,6 +8,10 @@
         ['route' => 'my-schedule',          'label' => 'Jadwal Saya',         'icon' => 'lucide:calendar-days',     'module' => 'jadwal_tugas',      'action' => 'read', 'hide_if' => null, 'require_no_action' => ['jadwal_tugas' => 'create']],
         ['route' => 'attendance.index',     'label' => 'Kehadiran & Izin',    'icon' => 'lucide:clipboard-check',   'module' => 'presensi_kehadiran','action' => 'create', 'hide_if' => null],
         ['route' => 'my-attendance.index',  'label' => 'Kehadiran & Izin',    'icon' => 'lucide:clipboard-list',    'module' => 'presensi_kehadiran','action' => 'read',   'hide_if' => null, 'require_no_action' => ['presensi_kehadiran' => 'create']],
+        ['route' => 'session-swaps.index',  'label' => 'Tukar Jam',           'icon' => 'lucide:arrow-left-right',  'module' => 'tukar_jam',         'action' => 'update', 'hide_if' => null],
+        ['route' => 'my-swaps.index',       'label' => 'Tukar Jam Saya',      'icon' => 'lucide:repeat',            'module' => 'tukar_jam',         'action' => 'read',   'hide_if' => null, 'require_no_action' => ['tukar_jam' => 'update']],
+        ['route' => 'payroll.index',        'label' => 'Payroll',             'icon' => 'lucide:banknote',          'module' => 'payroll',           'action' => 'create', 'hide_if' => null],
+        ['route' => 'my-payroll.index',     'label' => 'Slip Gaji Saya',      'icon' => 'lucide:receipt',           'module' => 'payroll',           'action' => 'read',   'hide_if' => null, 'require_no_action' => ['payroll' => 'create']],
         ['route' => 'reports.index',        'label' => 'Laporan',             'icon' => 'lucide:bar-chart-3',       'module' => 'laporan_strategis', 'action' => 'read', 'hide_if' => null],
         ['route' => 'announcements.index',  'label' => 'Atur Pengumuman',     'icon' => 'lucide:megaphone',         'module' => 'pengumuman',        'action' => 'read', 'hide_if' => null],
     ];
